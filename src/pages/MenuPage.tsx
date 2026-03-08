@@ -35,6 +35,7 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const { items, addItem, updateQuantity } = useCart();
   const customToast = useCustomToast();
+  const [selectedItem, setSelectedItem] = useState<{ item: MenuItem; imgSrc: string } | null>(null);
 
   const getItemQuantity = (name: string) => {
     const cartItem = items.find((i) => i.name === name);
