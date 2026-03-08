@@ -94,7 +94,7 @@ const ChefSection = () => {
                     {/* Details that appear on hover */}
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
-                      animate={isHovered ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                      animate={isMobile || isHovered ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                       transition={{ duration: 0.3 }}
                       className="space-y-2"
                     >
