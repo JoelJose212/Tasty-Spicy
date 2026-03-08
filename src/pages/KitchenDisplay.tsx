@@ -18,6 +18,7 @@ type Order = {
   special_instructions: string | null;
   created_at: string;
   assigned_chef_id: string | null;
+  order_type: string;
 };
 
 const statusConfig: Record<string, { label: string; icon: typeof Clock; color: string; bg: string; border: string }> = {
