@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Clock, ChefHat, CheckCircle2, Flame, Package,
   RefreshCw, Volume2, VolumeX, Maximize, Timer,
+  UtensilsCrossed, PackageCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
