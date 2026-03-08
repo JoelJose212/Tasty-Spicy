@@ -14,8 +14,122 @@ export type Database = {
   }
   public: {
     Tables: {
+      chefs: {
+        Row: {
+          created_at: string
+          experience: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean
+          name: string
+          role: string
+          sort_order: number
+          specialty: string | null
+        }
+        Insert: {
+          created_at?: string
+          experience?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          name: string
+          role: string
+          sort_order?: number
+          specialty?: string | null
+        }
+        Update: {
+          created_at?: string
+          experience?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          name?: string
+          role?: string
+          sort_order?: number
+          specialty?: string | null
+        }
+        Relationships: []
+      }
+      menu_categories: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          sort_order: number
+          subtitle: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          sort_order?: number
+          subtitle?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          sort_order?: number
+          subtitle?: string | null
+        }
+        Relationships: []
+      }
+      menu_items: {
+        Row: {
+          category_id: string
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          is_available: boolean
+          is_bestseller: boolean
+          is_spicy: boolean
+          is_veg: boolean
+          name: string
+          price: number
+          sort_order: number
+        }
+        Insert: {
+          category_id: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_available?: boolean
+          is_bestseller?: boolean
+          is_spicy?: boolean
+          is_veg?: boolean
+          name: string
+          price: number
+          sort_order?: number
+        }
+        Update: {
+          category_id?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_available?: boolean
+          is_bestseller?: boolean
+          is_spicy?: boolean
+          is_veg?: boolean
+          name?: string
+          price?: number
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "menu_items_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "menu_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
+          assigned_chef_id: string | null
           created_at: string
           customer_email: string
           customer_name: string
@@ -28,6 +142,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          assigned_chef_id?: string | null
           created_at?: string
           customer_email: string
           customer_name: string
@@ -40,6 +155,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          assigned_chef_id?: string | null
           created_at?: string
           customer_email?: string
           customer_name?: string
@@ -51,7 +167,15 @@ export type Database = {
           total_amount?: number
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "orders_assigned_chef_id_fkey"
+            columns: ["assigned_chef_id"]
+            isOneToOne: false
+            referencedRelation: "chefs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
