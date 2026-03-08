@@ -294,7 +294,7 @@ const MenuPage = () => {
         </div>
       ) : (
         filteredMenuData.map((category, i) => (
-          <CategorySection key={category.id} category={category} index={i} />
+          <CategorySection key={category.id} category={category} index={i} allMenuItems={menuData.flatMap(c => c.items)} />
         ))
       )}
 
