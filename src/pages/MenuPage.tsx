@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
+import GuidedOrderingMode from "@/components/GuidedOrderingMode";
 import ScrollToTop from "@/components/ScrollToTop";
 import menuHero from "@/assets/menu-hero.jpg";
 import { Flame, Star, Plus, Minus, Search, X, ShoppingBag } from "lucide-react";
