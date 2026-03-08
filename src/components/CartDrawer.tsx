@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Plus, Minus, ShoppingBag, Trash2, CheckCircle2 } from "lucide-react";
+import { X, Plus, Minus, ShoppingBag, Trash2, CheckCircle2, UtensilsCrossed, PackageCheck } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import CheckoutFormComponent from "@/components/CheckoutForm";
 
 const CartDrawer = () => {
-  const { items, isCartOpen, setIsCartOpen, updateQuantity, removeItem, clearCart, totalItems, totalPrice } = useCart();
+  const { items, isCartOpen, setIsCartOpen, updateQuantity, removeItem, clearCart, totalItems, totalPrice, discountedTotal, orderType, setOrderType } = useCart();
   const [view, setView] = useState<"cart" | "checkout" | "success">("cart");
   const [orderId, setOrderId] = useState("");
 
@@ -18,6 +18,8 @@ const CartDrawer = () => {
     setOrderId(id);
     setView("success");
   };
+
+  const discount = totalPrice - discountedTotal;
 
   return (
     <AnimatePresence>
@@ -89,6 +91,45 @@ const CartDrawer = () => {
                     </div>
                   ) : (
                     <div className="p-6 space-y-4">
+                      {/* Order Type Selection */}
+                      <div className="space-y-2">
+                        <p className="font-display text-sm font-semibold text-foreground">How would you like your order?</p>
+                        <div className="grid grid-cols-2 gap-3">
+                          <button
+                            onClick={() => setOrderType("dine-in")}
+                            className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all duration-300 ${
+                              orderType === "dine-in"
+                                ? "border-saffron bg-saffron/10 shadow-md"
+                                : "border-border bg-background hover:border-saffron/40"
+                            }`}
+                          >
+                            <UtensilsCrossed className={`w-6 h-6 ${orderType === "dine-in" ? "text-saffron" : "text-muted-foreground"}`} />
+                            <span className={`font-display text-sm font-semibold ${orderType === "dine-in" ? "text-foreground" : "text-muted-foreground"}`}>
+                              Dine In
+                            </span>
+                            <span className="text-xs text-muted-foreground font-body">Eat at restaurant</span>
+                          </button>
+                          <button
+                            onClick={() => setOrderType("parcel")}
+                            className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all duration-300 relative overflow-hidden ${
+                              orderType === "parcel"
+                                ? "border-saffron bg-saffron/10 shadow-md"
+                                : "border-border bg-background hover:border-saffron/40"
+                            }`}
+                          >
+                            <span className="absolute top-1 right-1 bg-green-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                              10% OFF
+                            </span>
+                            <PackageCheck className={`w-6 h-6 ${orderType === "parcel" ? "text-saffron" : "text-muted-foreground"}`} />
+                            <span className={`font-display text-sm font-semibold ${orderType === "parcel" ? "text-foreground" : "text-muted-foreground"}`}>
+                              Parcel
+                            </span>
+                            <span className="text-xs text-muted-foreground font-body">Take home</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Cart Items */}
                       {items.map((item) => (
                         <motion.div
                           key={item.name}
@@ -150,14 +191,26 @@ const CartDrawer = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="font-body text-muted-foreground">Subtotal</span>
-                  <span className="font-display text-lg font-bold text-foreground">₹{totalPrice}</span>
+                  <span className={`font-display text-lg font-bold ${orderType === "parcel" ? "text-muted-foreground line-through" : "text-foreground"}`}>₹{totalPrice}</span>
                 </div>
+                {orderType === "parcel" && discount > 0 && (
+                  <>
+                    <div className="flex items-center justify-between">
+                      <span className="font-body text-green-600 text-sm">Parcel Discount (10%)</span>
+                      <span className="font-display text-sm font-bold text-green-600">-₹{discount}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-body font-semibold text-foreground">You Pay</span>
+                      <span className="font-display text-lg font-bold text-foreground">₹{discountedTotal}</span>
+                    </div>
+                  </>
+                )}
                 <p className="text-xs text-muted-foreground font-body">Taxes and delivery charges calculated at checkout</p>
                 <button
                   onClick={() => setView("checkout")}
                   className="w-full bg-saffron text-warm-brown hover:bg-gold font-display font-semibold text-lg py-4 rounded-lg shadow-gold transition-all duration-300"
                 >
-                  Proceed to Checkout · ₹{totalPrice}
+                  Proceed to Checkout · ₹{discountedTotal}
                 </button>
               </div>
             )}

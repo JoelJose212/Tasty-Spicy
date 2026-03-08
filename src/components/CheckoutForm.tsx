@@ -35,7 +35,7 @@ interface CheckoutFormProps {
 }
 
 const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
-  const { items, totalPrice, clearCart } = useCart();
+  const { items, totalPrice, discountedTotal, orderType, clearCart } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const customToast = useCustomToast();
 
