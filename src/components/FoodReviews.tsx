@@ -110,7 +110,7 @@ interface FoodReviewsProps {
 
 const FoodReviews = ({ itemName }: FoodReviewsProps) => {
   const reviews = useMemo(() => {
-    return reviewPool[itemName] || genericReviews;
+    return reviewPool[itemName] || getGenericReviews(itemName);
   }, [itemName]);
 
   const avgRating = useMemo(() => {
