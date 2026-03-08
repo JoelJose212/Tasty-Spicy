@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, ReactNode, useCallback } from "react";
 
+export type OrderType = "dine-in" | "parcel";
+
 export type CartItem = {
   name: string;
   price: number;
@@ -16,6 +18,9 @@ type CartContextType = {
   clearCart: () => void;
   totalItems: number;
   totalPrice: number;
+  discountedTotal: number;
+  orderType: OrderType;
+  setOrderType: (type: OrderType) => void;
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
 };
@@ -31,6 +36,7 @@ export const useCart = () => {
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [orderType, setOrderType] = useState<OrderType>("dine-in");
 
   const addItem = useCallback((item: Omit<CartItem, "quantity">) => {
     setItems((prev) => {
@@ -58,9 +64,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
   const totalPrice = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  const discountedTotal = orderType === "parcel" ? Math.round(totalPrice * 0.9) : totalPrice;
 
   return (
-    <CartContext.Provider value={{ items, addItem, removeItem, updateQuantity, clearCart, totalItems, totalPrice, isCartOpen, setIsCartOpen }}>
+    <CartContext.Provider value={{ items, addItem, removeItem, updateQuantity, clearCart, totalItems, totalPrice, discountedTotal, orderType, setOrderType, isCartOpen, setIsCartOpen }}>
       {children}
     </CartContext.Provider>
   );

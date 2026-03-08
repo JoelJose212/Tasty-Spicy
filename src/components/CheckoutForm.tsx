@@ -35,7 +35,7 @@ interface CheckoutFormProps {
 }
 
 const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
-  const { items, totalPrice, clearCart } = useCart();
+  const { items, totalPrice, discountedTotal, orderType, clearCart } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const customToast = useCustomToast();
 
@@ -60,7 +60,8 @@ const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
           customerEmail: data.email,
           customerPhone: data.phone,
           items: orderItems,
-          totalAmount: totalPrice,
+          totalAmount: discountedTotal,
+          orderType,
           specialInstructions: data.specialInstructions || "",
         },
       });
@@ -162,15 +163,25 @@ const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
           {/* Order summary */}
           <div className="bg-muted rounded-lg p-4 space-y-2">
             <h4 className="font-display text-sm font-semibold text-foreground">Order Summary</h4>
+            <div className="flex justify-between text-xs font-body text-muted-foreground">
+              <span>Order Type</span>
+              <span className="font-semibold text-foreground capitalize">{orderType === "dine-in" ? "🍽️ Dine In" : "📦 Parcel"}</span>
+            </div>
             {items.map((item) => (
               <div key={item.name} className="flex justify-between text-xs font-body text-muted-foreground">
                 <span>{item.name} × {item.quantity}</span>
                 <span>₹{item.price * item.quantity}</span>
               </div>
             ))}
+            {orderType === "parcel" && (
+              <div className="flex justify-between text-xs font-body text-green-600">
+                <span>Parcel Discount (10%)</span>
+                <span>-₹{totalPrice - discountedTotal}</span>
+              </div>
+            )}
             <div className="border-t border-border pt-2 flex justify-between font-display font-bold text-foreground">
               <span>Total</span>
-              <span className="text-saffron">₹{totalPrice}</span>
+              <span className="text-saffron">₹{discountedTotal}</span>
             </div>
           </div>
 
@@ -179,7 +190,7 @@ const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
             disabled={isSubmitting}
             className="w-full bg-saffron text-warm-brown hover:bg-gold font-display font-semibold text-lg py-6 shadow-gold transition-all duration-300"
           >
-            {isSubmitting ? "Placing Order..." : `Place Order · ₹${totalPrice}`}
+            {isSubmitting ? "Placing Order..." : `Place Order · ₹${discountedTotal}`}
           </Button>
         </form>
       </Form>
