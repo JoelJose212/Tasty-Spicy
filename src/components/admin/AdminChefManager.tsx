@@ -14,6 +14,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Plus, Pencil, Trash2, ChefHat, Award } from "lucide-react";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 type Chef = {
   id: string; name: string; role: string; specialty: string | null;
