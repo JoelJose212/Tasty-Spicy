@@ -146,6 +146,7 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
           imgSrc={selectedItem?.imgSrc || ""}
           open={!!selectedItem}
           onOpenChange={(open) => !open && setSelectedItem(null)}
+          allItems={category.items}
         />
       </div>
     </section>
