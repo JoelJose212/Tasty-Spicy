@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -14,8 +15,8 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import {
-  LogOut, RefreshCw, Trash2, ChevronDown, Package, Clock,
-  CheckCircle2, XCircle, ChefHat, UserCheck,
+  RefreshCw, Trash2, ChevronDown, Package, Clock,
+  CheckCircle2, XCircle, ChefHat, UserCheck, Inbox,
 } from "lucide-react";
 
 type Chef = { id: string; name: string; role: string };
@@ -26,12 +27,12 @@ type Order = {
   created_at: string; assigned_chef_id: string | null;
 };
 
-const statusConfig: Record<string, { label: string; icon: typeof Package; color: string }> = {
-  pending: { label: "Pending", icon: Clock, color: "bg-yellow-500/15 text-yellow-700 border-yellow-300" },
-  confirmed: { label: "Confirmed", icon: Package, color: "bg-blue-500/15 text-blue-700 border-blue-300" },
-  preparing: { label: "Preparing", icon: ChefHat, color: "bg-orange-500/15 text-orange-700 border-orange-300" },
-  completed: { label: "Completed", icon: CheckCircle2, color: "bg-green-500/15 text-green-700 border-green-300" },
-  cancelled: { label: "Cancelled", icon: XCircle, color: "bg-red-500/15 text-red-700 border-red-300" },
+const statusConfig: Record<string, { label: string; icon: typeof Package; color: string; bg: string }> = {
+  pending: { label: "Pending", icon: Clock, color: "text-yellow-700", bg: "bg-yellow-500/10 border-yellow-200" },
+  confirmed: { label: "Confirmed", icon: Package, color: "text-blue-700", bg: "bg-blue-500/10 border-blue-200" },
+  preparing: { label: "Preparing", icon: ChefHat, color: "text-orange-700", bg: "bg-orange-500/10 border-orange-200" },
+  completed: { label: "Completed", icon: CheckCircle2, color: "text-green-700", bg: "bg-green-500/10 border-green-200" },
+  cancelled: { label: "Cancelled", icon: XCircle, color: "text-red-600", bg: "bg-red-500/10 border-red-200" },
 };
 const allStatuses = ["pending", "confirmed", "preparing", "completed", "cancelled"];
 
@@ -81,125 +82,171 @@ const AdminOrderManager = () => {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3">
-          <h3 className="font-display text-lg font-semibold text-foreground">Orders</h3>
-          <Button variant="outline" size="sm" onClick={fetchData}><RefreshCw className="w-3 h-3 mr-1" /> Refresh</Button>
-        </div>
-      </div>
-
-      {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
-        {allStatuses.map((s) => {
+      {/* Stats Row */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-6">
+        {allStatuses.map((s, i) => {
           const cfg = statusConfig[s];
           const count = orders.filter((o) => o.status === s).length;
+          const isActive = filterStatus === s;
           return (
-            <button key={s} onClick={() => setFilterStatus(filterStatus === s ? "all" : s)}
-              className={`p-3 rounded-lg border bg-card transition-all ${filterStatus === s ? "ring-2 ring-saffron" : ""}`}>
-              <cfg.icon className="w-4 h-4 text-saffron mb-1" />
+            <motion.button
+              key={s}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: i * 0.05 }}
+              onClick={() => setFilterStatus(isActive ? "all" : s)}
+              className={`p-4 rounded-xl border transition-all duration-200 group ${
+                isActive
+                  ? `${cfg.bg} ring-2 ring-saffron shadow-sm`
+                  : "bg-card border-border/50 hover:shadow-warm"
+              }`}
+            >
+              <cfg.icon className={`w-4 h-4 mb-2 ${isActive ? cfg.color : "text-muted-foreground"} group-hover:scale-110 transition-transform`} />
               <p className="font-display text-xl font-bold text-foreground">{count}</p>
               <p className="text-muted-foreground font-body text-[10px]">{cfg.label}</p>
-            </button>
+            </motion.button>
           );
         })}
       </div>
 
-      {filterStatus !== "all" && (
-        <div className="flex items-center gap-2 mb-4">
-          <span className="text-muted-foreground font-body text-sm">Showing: <span className="capitalize font-semibold text-foreground">{filterStatus}</span></span>
-          <button onClick={() => setFilterStatus("all")} className="text-saffron text-sm font-body">Clear</button>
+      {/* Active filter + refresh */}
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-2">
+          {filterStatus !== "all" && (
+            <motion.div initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-2">
+              <Badge variant="outline" className="capitalize font-body">{filterStatus}</Badge>
+              <button onClick={() => setFilterStatus("all")} className="text-saffron text-xs font-body hover:underline">Clear filter</button>
+            </motion.div>
+          )}
         </div>
-      )}
+        <Button variant="outline" size="sm" onClick={fetchData} className="text-xs">
+          <RefreshCw className={`w-3 h-3 mr-1 ${loading ? "animate-spin" : ""}`} /> Refresh
+        </Button>
+      </div>
 
+      {/* Orders List */}
       {loading ? (
-        <div className="text-center py-10"><div className="animate-spin w-6 h-6 border-4 border-saffron border-t-transparent rounded-full mx-auto" /></div>
-      ) : filtered.length === 0 ? (
-        <div className="text-center py-10"><Package className="w-10 h-10 text-muted-foreground mx-auto mb-2" /><p className="text-muted-foreground font-body">No orders</p></div>
-      ) : (
         <div className="space-y-3">
-          {filtered.map((order) => {
-            const cfg = statusConfig[order.status] || statusConfig.pending;
-            const StatusIcon = cfg.icon;
-            const assignedChef = chefs.find((c) => c.id === order.assigned_chef_id);
-            return (
-              <div key={order.id} className="bg-card rounded-lg border border-border/50 p-5">
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-2 flex-wrap">
-                      <span className="font-mono text-xs text-muted-foreground">#{order.id.slice(0, 8)}</span>
-                      <Badge variant="outline" className={`${cfg.color} border text-[10px]`}>
-                        <StatusIcon className="w-3 h-3 mr-1" />{cfg.label}
-                      </Badge>
-                      {assignedChef && (
-                        <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 text-[10px]">
-                          <UserCheck className="w-3 h-3 mr-1" />{assignedChef.name}
-                        </Badge>
-                      )}
-                      <span className="text-muted-foreground font-body text-[10px]">{new Date(order.created_at).toLocaleString()}</span>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                      <div>
-                        <p className="text-[10px] text-muted-foreground font-body mb-0.5">Customer</p>
-                        <p className="font-display font-semibold text-foreground text-sm">{order.customer_name}</p>
-                        <p className="text-muted-foreground font-body text-[10px]">{order.customer_email}</p>
-                        <p className="text-muted-foreground font-body text-[10px]">{order.customer_phone}</p>
-                      </div>
-                      <div>
-                        <p className="text-[10px] text-muted-foreground font-body mb-0.5">Items</p>
-                        {order.items.map((item, i) => (
-                          <p key={i} className="text-foreground font-body text-[10px]">{item.quantity}× {item.name} <span className="text-muted-foreground">₹{item.price * item.quantity}</span></p>
-                        ))}
-                      </div>
-                      <div>
-                        <p className="text-[10px] text-muted-foreground font-body mb-0.5">Total</p>
-                        <p className="font-display text-lg font-bold text-saffron">₹{order.total_amount}</p>
-                        {order.special_instructions && <p className="text-muted-foreground font-body text-[10px] italic mt-1">"{order.special_instructions}"</p>}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    {/* Assign Chef */}
-                    <Select value={order.assigned_chef_id || ""} onValueChange={(v) => assignChef(order.id, v)}>
-                      <SelectTrigger className="w-36 h-8 text-xs">
-                        <SelectValue placeholder="Assign Chef" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {chefs.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                    {/* Status */}
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="outline" size="sm" className="h-8 text-xs">Status <ChevronDown className="w-3 h-3 ml-1" /></Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        {allStatuses.map((s) => (
-                          <DropdownMenuItem key={s} onClick={() => updateStatus(order.id, s)} disabled={order.status === s} className="capitalize">{s}</DropdownMenuItem>
-                        ))}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                    {/* Delete */}
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:bg-destructive/10"><Trash2 className="w-4 h-4" /></Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Delete order?</AlertDialogTitle>
-                          <AlertDialogDescription>This will permanently delete order #{order.id.slice(0, 8)}.</AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction onClick={() => deleteOrder(order.id)} className="bg-destructive text-destructive-foreground">Delete</AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          {[...Array(3)].map((_, i) => (
+            <div key={i} className="h-32 rounded-xl bg-muted animate-pulse" />
+          ))}
         </div>
+      ) : filtered.length === 0 ? (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center py-16"
+        >
+          <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-3">
+            <Inbox className="w-8 h-8 text-muted-foreground" />
+          </div>
+          <p className="text-muted-foreground font-body text-sm">No orders found</p>
+        </motion.div>
+      ) : (
+        <AnimatePresence mode="popLayout">
+          <div className="space-y-3">
+            {filtered.map((order, i) => {
+              const cfg = statusConfig[order.status] || statusConfig.pending;
+              const StatusIcon = cfg.icon;
+              const assignedChef = chefs.find((c) => c.id === order.assigned_chef_id);
+              return (
+                <motion.div
+                  key={order.id}
+                  layout
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ delay: i * 0.03 }}
+                  className="bg-card rounded-xl border border-border/50 p-5 hover:shadow-warm transition-shadow duration-300 group"
+                >
+                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-3 flex-wrap">
+                        <span className="font-mono text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-md">#{order.id.slice(0, 8)}</span>
+                        <Badge variant="outline" className={`${cfg.bg} border ${cfg.color} text-[10px]`}>
+                          <StatusIcon className="w-3 h-3 mr-1" />{cfg.label}
+                        </Badge>
+                        {assignedChef && (
+                          <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 text-[10px]">
+                            <UserCheck className="w-3 h-3 mr-1" />{assignedChef.name}
+                          </Badge>
+                        )}
+                        <span className="text-muted-foreground font-body text-[10px] ml-auto">
+                          {new Date(order.created_at).toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                          <p className="text-[10px] text-muted-foreground font-body mb-1 uppercase tracking-wider">Customer</p>
+                          <p className="font-display font-semibold text-foreground text-sm">{order.customer_name}</p>
+                          <p className="text-muted-foreground font-body text-[11px]">{order.customer_email}</p>
+                          <p className="text-muted-foreground font-body text-[11px]">{order.customer_phone}</p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] text-muted-foreground font-body mb-1 uppercase tracking-wider">Items</p>
+                          {order.items.map((item, i) => (
+                            <p key={i} className="text-foreground font-body text-[11px]">
+                              <span className="text-saffron font-semibold">{item.quantity}×</span> {item.name}
+                              <span className="text-muted-foreground ml-1">₹{item.price * item.quantity}</span>
+                            </p>
+                          ))}
+                        </div>
+                        <div>
+                          <p className="text-[10px] text-muted-foreground font-body mb-1 uppercase tracking-wider">Total</p>
+                          <p className="font-display text-xl font-bold text-saffron">₹{order.total_amount}</p>
+                          {order.special_instructions && (
+                            <p className="text-muted-foreground font-body text-[11px] italic mt-2 bg-muted/50 rounded-lg px-2 py-1.5">
+                              "{order.special_instructions}"
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 flex-shrink-0 md:flex-col md:items-end">
+                      <Select value={order.assigned_chef_id || ""} onValueChange={(v) => assignChef(order.id, v)}>
+                        <SelectTrigger className="w-36 h-8 text-xs rounded-lg">
+                          <SelectValue placeholder="Assign Chef" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {chefs.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="outline" size="sm" className="h-8 text-xs rounded-lg">
+                            Status <ChevronDown className="w-3 h-3 ml-1" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                          {allStatuses.map((s) => (
+                            <DropdownMenuItem key={s} onClick={() => updateStatus(order.id, s)} disabled={order.status === s} className="capitalize">{s}</DropdownMenuItem>
+                          ))}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:bg-destructive/10 rounded-lg">
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Delete order?</AlertDialogTitle>
+                            <AlertDialogDescription>This will permanently delete order #{order.id.slice(0, 8)}.</AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => deleteOrder(order.id)} className="bg-destructive text-destructive-foreground">Delete</AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </AnimatePresence>
       )}
     </div>
   );
