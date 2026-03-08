@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LogOut, UtensilsCrossed, ShoppingBag, ChefHat, BarChart3,
-  Menu, X, Home, Bell, Settings,
+  Menu, X, Home, Bell, Settings, Monitor,
 } from "lucide-react";
 import AdminMenuManager from "@/components/admin/AdminMenuManager";
 import AdminOrderManager from "@/components/admin/AdminOrderManager";
