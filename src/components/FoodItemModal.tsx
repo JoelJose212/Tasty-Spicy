@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Flame, Star, Minus, Plus, Users, Weight, UtensilsCrossed, ChefHat } from "lucide-react";
+import { Flame, Star, Minus, Plus, Users, Weight, UtensilsCrossed, ChefHat, Sparkles } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useCustomToast } from "@/components/CustomToaster";
+import { getFoodImage } from "@/lib/foodImages";
 
 type MenuItem = {
   id: string;
