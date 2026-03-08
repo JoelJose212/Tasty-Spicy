@@ -56,6 +56,45 @@ const AdminOrderManager = () => {
 
   useEffect(() => { fetchData(); }, []);
 
+  // Real-time subscription for new/updated/deleted orders
+  useEffect(() => {
+    const channel = supabase
+      .channel("admin-orders-realtime")
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "orders" },
+        (payload) => {
+          const newOrder = payload.new as unknown as Order;
+          setOrders((prev) => [newOrder, ...prev]);
+          toast({
+            title: "🔔 New Order!",
+            description: `${newOrder.customer_name} placed an order for ₹${newOrder.total_amount}`,
+          });
+          // Play notification sound
+          try { new Audio("data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgir+8o3dOMj1qkLu3nWxGMDhejbizl2M+LDRXhq+xkl04KDBRf6msjE8yJSpMd6Snf0UkHyNFbJuYbTgWEw4OPFiIeTAQCgcKK0V1hIFsQx0YMUp+g4d0SB8acot+g4Z0Rx4YcIl6gIR0Rh0WbId2gIFySRkUa4NzfntzQRYTYH5vbnNBFhJefW1tcEEWEl59bW1wQQ==").play(); } catch {}
+        }
+      )
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "orders" },
+        (payload) => {
+          const updated = payload.new as unknown as Order;
+          setOrders((prev) => prev.map((o) => o.id === updated.id ? updated : o));
+        }
+      )
+      .on(
+        "postgres_changes",
+        { event: "DELETE", schema: "public", table: "orders" },
+        (payload) => {
+          const deletedId = (payload.old as { id: string }).id;
+          setOrders((prev) => prev.filter((o) => o.id !== deletedId));
+        }
+      )
+      .subscribe();
+
+    return () => { supabase.removeChannel(channel); };
+  }, [toast]);
+
   const updateStatus = async (id: string, status: string) => {
     const { error } = await supabase.from("orders").update({ status }).eq("id", id);
     if (error) { toast({ title: "Error", description: error.message, variant: "destructive" }); return; }
