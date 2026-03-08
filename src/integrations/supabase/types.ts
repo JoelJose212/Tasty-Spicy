@@ -136,6 +136,7 @@ export type Database = {
           customer_phone: string
           id: string
           items: Json
+          order_type: string
           special_instructions: string | null
           status: string
           total_amount: number
@@ -149,6 +150,7 @@ export type Database = {
           customer_phone: string
           id?: string
           items: Json
+          order_type?: string
           special_instructions?: string | null
           status?: string
           total_amount: number
@@ -162,6 +164,7 @@ export type Database = {
           customer_phone?: string
           id?: string
           items?: Json
+          order_type?: string
           special_instructions?: string | null
           status?: string
           total_amount?: number

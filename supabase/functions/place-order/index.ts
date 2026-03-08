@@ -13,7 +13,7 @@ serve(async (req) => {
   }
 
   try {
-    const { customerName, customerEmail, customerPhone, items, totalAmount, specialInstructions } = await req.json();
+    const { customerName, customerEmail, customerPhone, items, totalAmount, specialInstructions, orderType } = await req.json();
 
     // Validate input
     if (!customerName || !customerEmail || !customerPhone || !items || !totalAmount) {
@@ -37,6 +37,7 @@ serve(async (req) => {
         items: items,
         total_amount: totalAmount,
         special_instructions: specialInstructions || null,
+        order_type: orderType || "dine-in",
         status: "confirmed",
       })
       .select()
