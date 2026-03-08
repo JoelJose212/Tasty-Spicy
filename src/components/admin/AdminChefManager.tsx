@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,7 +13,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2, ChefHat, Award } from "lucide-react";
 
 type Chef = {
   id: string; name: string; role: string; specialty: string | null;
@@ -79,15 +80,26 @@ const AdminChefManager = () => {
     setDialogOpen(true);
   };
 
-  if (loading) return <div className="py-10 text-center text-muted-foreground">Loading chefs...</div>;
+  if (loading) {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {[...Array(3)].map((_, i) => (
+          <div key={i} className="h-48 rounded-xl bg-muted animate-pulse" />
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h3 className="font-display text-lg font-semibold text-foreground">Chef Profiles</h3>
+        <div>
+          <h3 className="font-display text-lg font-semibold text-foreground">Chef Profiles</h3>
+          <p className="text-muted-foreground font-body text-xs">{chefs.length} team members</p>
+        </div>
         <Dialog open={dialogOpen} onOpenChange={(o) => { setDialogOpen(o); if (!o) { setEditing(null); setForm(emptyChef); } }}>
           <DialogTrigger asChild>
-            <Button size="sm" className="bg-saffron text-warm-brown hover:bg-gold">
+            <Button size="sm" className="bg-saffron text-warm-brown hover:bg-gold rounded-lg">
               <Plus className="w-4 h-4 mr-1" /> Add Chef
             </Button>
           </DialogTrigger>
@@ -113,38 +125,72 @@ const AdminChefManager = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {chefs.map((chef) => (
-          <div key={chef.id} className={`p-4 rounded-lg border border-border/50 bg-card ${!chef.is_active ? 'opacity-50' : ''}`}>
-            <div className="flex items-start justify-between mb-2">
-              <div>
-                <p className="font-display font-semibold text-foreground">{chef.name}</p>
-                <p className="text-saffron font-body text-xs font-medium">{chef.role}</p>
+        {chefs.map((chef, i) => (
+          <motion.div
+            key={chef.id}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.06 }}
+            className={`rounded-xl border border-border/50 bg-card overflow-hidden hover:shadow-warm transition-all duration-300 group ${!chef.is_active ? "opacity-50" : ""}`}
+          >
+            {/* Chef avatar area */}
+            <div className="h-3 bg-gradient-to-r from-saffron via-gold to-turmeric" />
+            <div className="p-5">
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-full bg-saffron/15 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                    {chef.image_url ? (
+                      <img src={chef.image_url} alt={chef.name} className="w-full h-full rounded-full object-cover" />
+                    ) : (
+                      <ChefHat className="w-5 h-5 text-saffron" />
+                    )}
+                  </div>
+                  <div>
+                    <p className="font-display font-semibold text-foreground">{chef.name}</p>
+                    <p className="text-saffron font-body text-xs font-medium">{chef.role}</p>
+                  </div>
+                </div>
+                <div className="flex gap-1">
+                  <Button variant="ghost" size="icon" className="h-7 w-7 rounded-lg" onClick={() => openEdit(chef)}>
+                    <Pencil className="w-3 h-3" />
+                  </Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive rounded-lg"><Trash2 className="w-3 h-3" /></Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Remove {chef.name}?</AlertDialogTitle>
+                        <AlertDialogDescription>This chef will be permanently removed from the team.</AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => deleteChef(chef.id)} className="bg-destructive text-destructive-foreground">Remove</AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                </div>
               </div>
-              <div className="flex gap-1">
-                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openEdit(chef)}>
-                  <Pencil className="w-3 h-3" />
-                </Button>
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive"><Trash2 className="w-3 h-3" /></Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader><AlertDialogTitle>Remove {chef.name}?</AlertDialogTitle></AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
-                      <AlertDialogAction onClick={() => deleteChef(chef.id)} className="bg-destructive text-destructive-foreground">Remove</AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
+
+              {chef.specialty && (
+                <div className="flex items-center gap-1.5 mb-1">
+                  <Award className="w-3 h-3 text-gold" />
+                  <p className="text-muted-foreground font-body text-xs">{chef.specialty}</p>
+                </div>
+              )}
+              {chef.experience && (
+                <p className="text-muted-foreground font-body text-xs mb-3">{chef.experience} of experience</p>
+              )}
+
+              <div className="flex items-center justify-between pt-3 border-t border-border/50">
+                <div className="flex items-center gap-2">
+                  <Switch checked={chef.is_active} onCheckedChange={() => toggleActive(chef)} />
+                  <span className="text-xs font-body text-muted-foreground">{chef.is_active ? "Active" : "Inactive"}</span>
+                </div>
+                <div className={`w-2 h-2 rounded-full ${chef.is_active ? "bg-green-500" : "bg-muted-foreground"}`} />
               </div>
             </div>
-            <p className="text-muted-foreground font-body text-xs mb-1">{chef.specialty}</p>
-            <p className="text-muted-foreground font-body text-xs mb-3">{chef.experience} of experience</p>
-            <div className="flex items-center gap-2">
-              <Switch checked={chef.is_active} onCheckedChange={() => toggleActive(chef)} />
-              <span className="text-xs font-body text-muted-foreground">{chef.is_active ? "Active" : "Inactive"}</span>
-            </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>
