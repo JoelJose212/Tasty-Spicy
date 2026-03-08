@@ -37,6 +37,7 @@ interface CheckoutFormProps {
 const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
   const { items, totalPrice, clearCart } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const customToast = useCustomToast();
 
   const form = useForm<CheckoutForm>({
     resolver: zodResolver(checkoutSchema),
