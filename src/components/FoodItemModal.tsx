@@ -5,6 +5,8 @@ import { Flame, Star, Minus, Plus, Users, Weight, UtensilsCrossed, ChefHat, Spar
 import { useCart } from "@/contexts/CartContext";
 import { useCustomToast } from "@/components/CustomToaster";
 import { getFoodImage } from "@/lib/foodImages";
+import DishCustomization, { type CustomizationState } from "@/components/DishCustomization";
+import FoodReviews from "@/components/FoodReviews";
 
 type MenuItem = {
   id: string;
@@ -38,6 +40,13 @@ const portionInfo: Record<string, { weight: string; serves: string; prepTime: st
   "Family Pack": { weight: "~800g", serves: "4 people", prepTime: "25-35 min" },
 };
 
+const defaultCustomization: CustomizationState = {
+  spiceLevel: 1,
+  extras: [],
+  specialRequest: "",
+  extrasTotal: 0,
+};
+
 interface FoodItemModalProps {
   item: MenuItem | null;
   imgSrc: string;
@@ -49,6 +58,7 @@ interface FoodItemModalProps {
 const FoodItemModal = ({ item, imgSrc, open, onOpenChange, allItems = [] }: FoodItemModalProps) => {
   const [selectedServing, setSelectedServing] = useState(1);
   const [quantity, setQuantity] = useState(1);
+  const [customization, setCustomization] = useState<CustomizationState>(defaultCustomization);
   const { addItem } = useCart();
   const customToast = useCustomToast();
 
@@ -56,13 +66,17 @@ const FoodItemModal = ({ item, imgSrc, open, onOpenChange, allItems = [] }: Food
 
   const serving = servingOptions[selectedServing];
   const info = portionInfo[serving.label];
-  const unitPrice = Math.round(item.price * serving.multiplier);
+  const unitPrice = Math.round(item.price * serving.multiplier) + customization.extrasTotal;
   const totalPrice = unitPrice * quantity;
 
+  const spiceLabels = ["Mild", "Medium", "Hot", "Extra Hot"];
+
   const handleAddToCart = () => {
+    const extrasLabel = customization.extras.length > 0 ? ` + ${customization.extras.join(", ")}` : "";
+    const spiceLabel = spiceLabels[customization.spiceLevel];
     for (let i = 0; i < quantity; i++) {
       addItem({
-        name: `${item.name} (${serving.label})`,
+        name: `${item.name} (${serving.label})${extrasLabel}`,
         price: unitPrice,
         image: imgSrc,
         isVeg: item.is_veg,
@@ -70,12 +84,13 @@ const FoodItemModal = ({ item, imgSrc, open, onOpenChange, allItems = [] }: Food
     }
     customToast.show({
       title: "Added to Cart! 🛒",
-      message: `${quantity}x ${item.name} (${serving.label}) — ₹${totalPrice}`,
+      message: `${quantity}x ${item.name} (${serving.label}, ${spiceLabel})${extrasLabel} — ₹${totalPrice}`,
       variant: "success",
     });
     onOpenChange(false);
     setQuantity(1);
     setSelectedServing(1);
+    setCustomization(defaultCustomization);
   };
 
   return (
@@ -83,11 +98,7 @@ const FoodItemModal = ({ item, imgSrc, open, onOpenChange, allItems = [] }: Food
       <DialogContent className="sm:max-w-[520px] p-0 overflow-hidden bg-card border-border/50 rounded-2xl max-h-[90vh] overflow-y-auto">
         {/* Hero image */}
         <div className="relative h-56 sm:h-64 overflow-hidden">
-          <img
-            src={imgSrc}
-            alt={item.name}
-            className="w-full h-full object-cover"
-          />
+          <img src={imgSrc} alt={item.name} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
 
           {/* Badges */}
@@ -197,8 +208,25 @@ const FoodItemModal = ({ item, imgSrc, open, onOpenChange, allItems = [] }: Food
             </motion.div>
           </AnimatePresence>
 
+          {/* Customize your dish */}
+          <div className="border-t border-border/30 pt-4">
+            <DishCustomization state={customization} onChange={setCustomization} />
+          </div>
+
+          {/* Customer Reviews */}
+          <div className="border-t border-border/30 pt-4">
+            <FoodReviews itemName={item.name} />
+          </div>
+
+          {/* Recommended Pairings */}
+          <RecommendedPairings currentItem={item} allItems={allItems} onSelect={(pairing) => {
+            const pairingImg = pairing.image_url || getFoodImage(pairing.name) || "";
+            addItem({ name: pairing.name, price: pairing.price, image: pairingImg, isVeg: pairing.is_veg });
+            customToast.show({ title: "Pairing Added! 🍽️", message: `${pairing.name} — ₹${pairing.price}`, variant: "success" });
+          }} />
+
           {/* Quantity + Price + Add */}
-          <div className="flex items-center justify-between gap-4 pt-2">
+          <div className="flex items-center justify-between gap-4 pt-2 border-t border-border/30">
             <div className="flex items-center gap-1 bg-muted/50 rounded-full border border-border/50">
               <button
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -234,7 +262,6 @@ const FoodItemModal = ({ item, imgSrc, open, onOpenChange, allItems = [] }: Food
 
 // --- Recommended Pairings Sub-component ---
 const pairingRules: Record<string, string[]> = {
-  // Main courses pair with breads, drinks, desserts
   "Butter Chicken": ["Butter Naan", "Garlic Naan", "Mango Lassi", "Gulab Jamun"],
   "Dal Makhani": ["Lachha Paratha", "Butter Naan", "Sweet Lassi", "Rasmalai"],
   "Palak Paneer": ["Garlic Naan", "Missi Roti", "Fresh Lime Soda", "Gajar Ka Halwa"],
@@ -253,21 +280,18 @@ const pairingRules: Record<string, string[]> = {
   "Prawn Koliwada": ["Garlic Naan", "Fresh Lime Soda", "Mango Lassi"],
   "Samosa": ["Masala Chai", "Fresh Lime Soda"],
   "Dahi Ke Sholay": ["Masala Chai", "Sweet Lassi"],
-  // Breads pair with mains
   "Butter Naan": ["Butter Chicken", "Dal Makhani", "Paneer Lababdar"],
   "Garlic Naan": ["Palak Paneer", "Lamb Rogan Josh", "Butter Chicken"],
   "Cheese Naan": ["Chicken Malai Kebab", "Paneer Lababdar", "Mutton Korma"],
   "Tandoori Roti": ["Lamb Rogan Josh", "Egg Curry", "Dal Makhani"],
   "Lachha Paratha": ["Mutton Korma", "Dal Makhani", "Palak Paneer"],
   "Missi Roti": ["Palak Paneer", "Dal Makhani", "Chole Bhature"],
-  // Drinks pair with starters/mains
   "Mango Lassi": ["Chicken Biryani", "Butter Chicken", "Samosa"],
   "Sweet Lassi": ["Chole Bhature", "Dal Makhani", "Paneer Tikka"],
   "Masala Chai": ["Samosa", "Paneer Tikka", "Dahi Ke Sholay"],
   "Filter Coffee": ["Samosa", "Gajar Ka Halwa", "Rasmalai"],
   "Fresh Lime Soda": ["Fish Amritsari", "Paneer Tikka", "Hara Bhara Kebab"],
   "Thandai": ["Lamb Rogan Josh", "Mutton Seekh Kebab", "Jalebi with Rabri"],
-  // Desserts pair with mains
   "Gulab Jamun": ["Butter Chicken", "Chicken Biryani", "Masala Chai"],
   "Rasmalai": ["Chicken Malai Kebab", "Dal Makhani", "Filter Coffee"],
   "Kulfi Falooda": ["Fish Curry Goan", "Palak Paneer", "Masala Chai"],
@@ -283,7 +307,6 @@ function RecommendedPairings({ currentItem, allItems, onSelect }: { currentItem:
       .map((name) => allItems.find((i) => i.name === name && i.is_available))
       .filter(Boolean) as MenuItem[];
     if (matched.length >= 2) return matched.slice(0, 3);
-    // Fallback: pick from different category
     const fallback = allItems
       .filter((i) => i.category_id !== currentItem.category_id && i.is_available && i.id !== currentItem.id)
       .sort(() => Math.random() - 0.5)
