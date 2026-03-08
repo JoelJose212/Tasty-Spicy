@@ -4,7 +4,7 @@ import specialImage from "@/assets/todays-special.jpg";
 import { Flame, ShoppingBag, ArrowRight } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { Link } from "react-router-dom";
-import { toast } from "@/hooks/use-toast";
+import { useCustomToast } from "@/components/CustomToaster";
 
 const TodaysSpecial = () => {
   const ref = useRef(null);
