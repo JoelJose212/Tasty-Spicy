@@ -221,83 +221,167 @@ const MenuPage = () => {
         </div>
       </section>
 
-      {/* Sticky nav + search/filter */}
-      <div className="sticky top-[60px] z-40 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 py-3 space-y-3">
-          <div className="flex items-center gap-3 flex-wrap">
-            <div className="relative flex-1 min-w-[200px] max-w-md">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <input type="text" placeholder="Search dishes..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-9 py-2.5 rounded-full bg-muted border border-border text-foreground font-body text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-saffron/50 transition-all" />
-              {searchQuery && <button onClick={() => setSearchQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"><X className="w-4 h-4" /></button>}
-            </div>
-            <div className="flex items-center gap-1.5">
-              {(["all", "veg", "nonveg"] as const).map((f) => (
-                <motion.button
-                  key={f}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => setDietFilter(f)}
-                  className={`px-4 py-2 rounded-full font-body text-xs font-medium transition-all duration-300 flex items-center gap-1.5 ${
-                    dietFilter === f
-                      ? f === "veg" ? "bg-green-700 text-cream shadow-warm" : f === "nonveg" ? "bg-spice-red text-cream shadow-warm" : "bg-primary text-primary-foreground shadow-warm"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                  }`}
-                >
-                  {f === "veg" && <span className="w-3 h-3 rounded-sm border-2 border-current flex items-center justify-center"><span className="w-1 h-1 rounded-full bg-current" /></span>}
-                  {f === "nonveg" && <span className="w-3 h-3 rounded-sm border-2 border-current flex items-center justify-center"><span className="w-1 h-1 rounded-full bg-current" /></span>}
-                  {f === "all" ? "All" : f === "veg" ? "Veg" : "Non-Veg"}
-                </motion.button>
-              ))}
-            </div>
-          </div>
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-1">
-            {filteredMenuData.map((cat) => (
-              <motion.a
-                key={cat.id}
-                href={`#${cat.id}`}
-                onClick={() => setActiveCategory(cat.id)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`px-5 py-2 rounded-full font-body text-sm whitespace-nowrap transition-all duration-300 ${
-                  activeCategory === cat.id ? "bg-primary text-primary-foreground shadow-warm" : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
+      {/* Mode Selection Overlay */}
+      <AnimatePresence>
+        {orderingMode === "choose" && !loading && menuData.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="max-w-2xl mx-auto px-4 py-16 text-center"
+          >
+            <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-saffron font-body tracking-[0.2em] uppercase text-sm mb-3">
+              How would you like to order?
+            </motion.p>
+            <motion.h2 initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="font-display text-3xl md:text-4xl font-bold text-foreground mb-10">
+              Choose Your <span className="text-gradient-gold italic">Style</span>
+            </motion.h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <motion.button
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setOrderingMode("guided")}
+                className="p-8 rounded-2xl bg-card border-2 border-saffron/30 hover:border-saffron hover:shadow-warm transition-all duration-300 text-left group"
               >
-                {cat.name}
-                <span className="ml-1.5 text-[10px] opacity-60">({cat.items.length})</span>
-              </motion.a>
-            ))}
+                <span className="text-4xl mb-4 block">🍽️</span>
+                <h3 className="font-display text-xl font-bold text-foreground mb-2 group-hover:text-saffron transition-colors">Course by Course</h3>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                  We'll guide you through Starters → Mains → Desserts → Drinks step by step
+                </p>
+                <div className="mt-4 flex items-center gap-1 text-saffron font-display text-sm font-semibold">
+                  Recommended <span className="ml-1">→</span>
+                </div>
+              </motion.button>
+              <motion.button
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setOrderingMode("browse")}
+                className="p-8 rounded-2xl bg-card border-2 border-border hover:border-saffron/40 hover:shadow-warm transition-all duration-300 text-left group"
+              >
+                <span className="text-4xl mb-4 block">📖</span>
+                <h3 className="font-display text-xl font-bold text-foreground mb-2 group-hover:text-saffron transition-colors">Browse Freely</h3>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                  Explore the full menu at your own pace and add anything you like
+                </p>
+                <div className="mt-4 flex items-center gap-1 text-muted-foreground font-display text-sm font-semibold group-hover:text-saffron transition-colors">
+                  Classic <span className="ml-1">→</span>
+                </div>
+              </motion.button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Guided Mode */}
+      {orderingMode === "guided" && !loading && filteredMenuData.length > 0 && (
+        <GuidedOrderingMode
+          categories={filteredMenuData}
+          allMenuItems={menuData.flatMap(c => c.items)}
+          onExitGuided={() => setOrderingMode("browse")}
+        />
+      )}
+
+      {/* Browse Mode - Sticky nav + search/filter */}
+      {orderingMode === "browse" && (
+        <>
+          <div className="sticky top-[60px] z-40 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
+            <div className="max-w-6xl mx-auto px-4 py-3 space-y-3">
+              <div className="flex items-center gap-3 flex-wrap">
+                <div className="relative flex-1 min-w-[200px] max-w-md">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <input type="text" placeholder="Search dishes..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-9 pr-9 py-2.5 rounded-full bg-muted border border-border text-foreground font-body text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-saffron/50 transition-all" />
+                  {searchQuery && <button onClick={() => setSearchQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"><X className="w-4 h-4" /></button>}
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {(["all", "veg", "nonveg"] as const).map((f) => (
+                    <motion.button
+                      key={f}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setDietFilter(f)}
+                      className={`px-4 py-2 rounded-full font-body text-xs font-medium transition-all duration-300 flex items-center gap-1.5 ${
+                        dietFilter === f
+                          ? f === "veg" ? "bg-green-700 text-cream shadow-warm" : f === "nonveg" ? "bg-spice-red text-cream shadow-warm" : "bg-primary text-primary-foreground shadow-warm"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      }`}
+                    >
+                      {f === "veg" && <span className="w-3 h-3 rounded-sm border-2 border-current flex items-center justify-center"><span className="w-1 h-1 rounded-full bg-current" /></span>}
+                      {f === "nonveg" && <span className="w-3 h-3 rounded-sm border-2 border-current flex items-center justify-center"><span className="w-1 h-1 rounded-full bg-current" /></span>}
+                      {f === "all" ? "All" : f === "veg" ? "Veg" : "Non-Veg"}
+                    </motion.button>
+                  ))}
+                </div>
+                <button
+                  onClick={() => setOrderingMode("guided")}
+                  className="px-4 py-2 rounded-full border border-saffron/30 text-saffron font-body text-xs font-medium hover:bg-saffron/10 transition-all"
+                >
+                  🍽️ Switch to Guided
+                </button>
+              </div>
+              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-1">
+                {filteredMenuData.map((cat) => (
+                  <motion.a
+                    key={cat.id}
+                    href={`#${cat.id}`}
+                    onClick={() => setActiveCategory(cat.id)}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className={`px-5 py-2 rounded-full font-body text-sm whitespace-nowrap transition-all duration-300 ${
+                      activeCategory === cat.id ? "bg-primary text-primary-foreground shadow-warm" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    }`}
+                  >
+                    {cat.name}
+                    <span className="ml-1.5 text-[10px] opacity-60">({cat.items.length})</span>
+                  </motion.a>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* Legend */}
-      <div className="max-w-6xl mx-auto px-4 py-6 flex flex-wrap items-center gap-6 text-sm font-body text-muted-foreground">
-        <div className="flex items-center gap-2">
-          <span className="w-4 h-4 rounded-sm border-2 border-green-600 flex items-center justify-center"><span className="w-1.5 h-1.5 rounded-full bg-green-600" /></span>Vegetarian
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="w-4 h-4 rounded-sm border-2 border-spice-red flex items-center justify-center"><span className="w-1.5 h-1.5 rounded-full bg-spice-red" /></span>Non-Vegetarian
-        </div>
-        <div className="flex items-center gap-2"><Flame className="w-4 h-4 text-spice-red" /> Spicy</div>
-        <div className="flex items-center gap-2"><Star className="w-3.5 h-3.5 fill-saffron text-saffron" /> Bestseller</div>
-      </div>
+          {/* Legend */}
+          <div className="max-w-6xl mx-auto px-4 py-6 flex flex-wrap items-center gap-6 text-sm font-body text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <span className="w-4 h-4 rounded-sm border-2 border-green-600 flex items-center justify-center"><span className="w-1.5 h-1.5 rounded-full bg-green-600" /></span>Vegetarian
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-4 h-4 rounded-sm border-2 border-spice-red flex items-center justify-center"><span className="w-1.5 h-1.5 rounded-full bg-spice-red" /></span>Non-Vegetarian
+            </div>
+            <div className="flex items-center gap-2"><Flame className="w-4 h-4 text-spice-red" /> Spicy</div>
+            <div className="flex items-center gap-2"><Star className="w-3.5 h-3.5 fill-saffron text-saffron" /> Bestseller</div>
+          </div>
 
-      {/* Menu sections */}
-      {loading ? (
+          {/* Menu sections */}
+          {loading ? (
+            <div className="py-24 text-center">
+              <div className="animate-spin w-8 h-8 border-4 border-saffron border-t-transparent rounded-full mx-auto mb-4" />
+              <p className="font-body text-muted-foreground text-sm">Loading our menu...</p>
+            </div>
+          ) : filteredMenuData.length === 0 ? (
+            <div className="py-24 text-center">
+              <p className="font-display text-2xl text-muted-foreground">No dishes found</p>
+              <p className="font-body text-sm text-muted-foreground mt-2">Try a different search or filter</p>
+            </div>
+          ) : (
+            filteredMenuData.map((category, i) => (
+              <CategorySection key={category.id} category={category} index={i} allMenuItems={menuData.flatMap(c => c.items)} />
+            ))
+          )}
+        </>
+      )}
+
+      {/* Loading state for choose mode */}
+      {loading && (
         <div className="py-24 text-center">
           <div className="animate-spin w-8 h-8 border-4 border-saffron border-t-transparent rounded-full mx-auto mb-4" />
           <p className="font-body text-muted-foreground text-sm">Loading our menu...</p>
         </div>
-      ) : filteredMenuData.length === 0 ? (
-        <div className="py-24 text-center">
-          <p className="font-display text-2xl text-muted-foreground">No dishes found</p>
-          <p className="font-body text-sm text-muted-foreground mt-2">Try a different search or filter</p>
-        </div>
-      ) : (
-        filteredMenuData.map((category, i) => (
-          <CategorySection key={category.id} category={category} index={i} allMenuItems={menuData.flatMap(c => c.items)} />
-        ))
       )}
 
       <FooterSection />
