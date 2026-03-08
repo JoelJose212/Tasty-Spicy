@@ -1,5 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { supabase } from "@/integrations/supabase/client";
 import { ChefHat, Clock, Award } from "lucide-react";
 import chef1 from "@/assets/chef-1.jpg";
@@ -28,6 +29,7 @@ const ChefSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [chefs, setChefs] = useState<Chef[]>([]);
   const [hoveredChef, setHoveredChef] = useState<string | null>(null);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const fetch = async () => {
@@ -92,7 +94,7 @@ const ChefSection = () => {
                     {/* Details that appear on hover */}
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
-                      animate={isHovered ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                      animate={isMobile || isHovered ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                       transition={{ duration: 0.3 }}
                       className="space-y-2"
                     >
