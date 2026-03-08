@@ -26,7 +26,7 @@ const AdminDashboard = () => {
     }
   }, [authLoading, user, isAdmin, navigate, toast]);
 
-  if (authLoading || (!isAdmin && user)) {
+  if (authLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="animate-spin w-8 h-8 border-4 border-saffron border-t-transparent rounded-full" />
@@ -34,7 +34,7 @@ const AdminDashboard = () => {
     );
   }
 
-  if (!user) return null;
+  if (!user || !isAdmin) return null;
 
   return (
     <div className="min-h-screen bg-background">
