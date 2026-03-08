@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import TodaysSpecial from "@/components/TodaysSpecial";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import ChefSection from "@/components/ChefSection";
 import FooterSection from "@/components/FooterSection";
 
