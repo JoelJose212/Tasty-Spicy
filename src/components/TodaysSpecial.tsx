@@ -10,6 +10,7 @@ const TodaysSpecial = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { addItem } = useCart();
+  const customToast = useCustomToast();
 
   const handleAddToCart = () => {
     addItem({
@@ -18,9 +19,11 @@ const TodaysSpecial = () => {
       image: specialImage,
       isVeg: false,
     });
-    toast({
-      title: "Added to cart! 🛒",
-      description: "Royal Butter Chicken has been added to your cart.",
+    customToast.show({
+      title: "Added to Cart! 🛒",
+      message: "Royal Butter Chicken has been added to your cart.",
+      variant: "success",
+      actions: { label: "View Cart", onClick: () => {} },
     });
   };
 
