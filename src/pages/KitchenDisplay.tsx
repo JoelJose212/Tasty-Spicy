@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Clock, ChefHat, CheckCircle2, Flame, Package,
   RefreshCw, Volume2, VolumeX, Maximize, Timer,
-  UtensilsCrossed, PackageCheck,
+  UtensilsCrossed, PackageCheck, ArrowLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
