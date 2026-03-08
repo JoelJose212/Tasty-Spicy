@@ -10,7 +10,7 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-gradient-to-br from-warm-brown/80 via-[hsl(165_30%_8%/0.6)] to-[hsl(160_40%_6%/0.7)]" />
       {/* Restaurant image layer on top of gradient */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-60"
+        className="absolute inset-0 bg-cover bg-center opacity-80"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
       {/* Dark overlay for text readability */}
