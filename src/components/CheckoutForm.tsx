@@ -60,7 +60,8 @@ const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
           customerEmail: data.email,
           customerPhone: data.phone,
           items: orderItems,
-          totalAmount: totalPrice,
+          totalAmount: discountedTotal,
+          orderType,
           specialInstructions: data.specialInstructions || "",
         },
       });
