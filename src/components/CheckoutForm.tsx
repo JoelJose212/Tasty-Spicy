@@ -69,16 +69,17 @@ const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
 
       clearCart();
       onSuccess(result.orderId);
-      toast({
+      customToast.show({
         title: "Order Confirmed! 🎉",
-        description: result.message,
+        message: result.message,
+        variant: "success",
       });
     } catch (err) {
       console.error("Order error:", err);
-      toast({
+      customToast.show({
         title: "Order Failed",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive",
+        message: "Something went wrong. Please try again.",
+        variant: "error",
       });
     } finally {
       setIsSubmitting(false);
