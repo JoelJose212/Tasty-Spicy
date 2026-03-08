@@ -37,6 +37,7 @@ const App = () => (
                   <Route path="/reservations" element={<ReservationPage />} />
                   <Route path="/login" element={<LoginPage />} />
                   <Route path="/admin" element={<AdminDashboard />} />
+                  <Route path="/kitchen" element={<KitchenDisplay />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </BrowserRouter>
