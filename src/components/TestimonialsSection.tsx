@@ -1,5 +1,5 @@
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Star, Quote } from "lucide-react";
 
 import butterChicken from "@/assets/food/butter-chicken.jpg";
