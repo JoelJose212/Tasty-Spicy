@@ -26,11 +26,11 @@ const App = () => (
       <CartProvider>
         <PopupProvider>
           <CustomToasterProvider>
-            <TooltipProvider>
+             <TooltipProvider>
               <Toaster />
-              <CartDrawer />
-              <CartFloatingButton />
               <BrowserRouter>
+                <CartDrawer />
+                <CartFloatingButton />
                 <WelcomePopup />
                 <Routes>
                   <Route path="/" element={<Index />} />
