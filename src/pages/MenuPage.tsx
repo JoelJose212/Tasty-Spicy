@@ -140,6 +140,13 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
             );
           })}
         </div>
+
+        <FoodItemModal
+          item={selectedItem?.item || null}
+          imgSrc={selectedItem?.imgSrc || ""}
+          open={!!selectedItem}
+          onOpenChange={(open) => !open && setSelectedItem(null)}
+        />
       </div>
     </section>
   );
