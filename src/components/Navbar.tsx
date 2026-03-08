@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -13,11 +15,23 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { label: "Home", href: "#" },
-    { label: "About", href: "#about" },
-    { label: "Today's Special", href: "#todays-special" },
-    { label: "Our Chefs", href: "#chefs" },
+    { label: "Home", href: "/" },
+    { label: "Menu", href: "/menu" },
+    { label: "About", href: "/#about" },
+    { label: "Today's Special", href: "/#todays-special" },
+    { label: "Our Chefs", href: "/#chefs" },
   ];
+
+  const isRouterLink = (href: string) => !href.includes("#");
+
+  const NavLink = ({ href, children, className, onClick }: { href: string; children: React.ReactNode; className: string; onClick?: () => void }) => {
+    if (isRouterLink(href)) {
+      return <Link to={href} className={className} onClick={onClick}>{children}</Link>;
+    }
+    return <a href={href} className={className} onClick={onClick}>{children}</a>;
+  };
+
+  const isOnHomepage = location.pathname === "/";
 
   return (
     <motion.nav
@@ -25,30 +39,28 @@ const Navbar = () => {
       animate={{ y: 0 }}
       transition={{ duration: 0.6 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
+        scrolled || !isOnHomepage
           ? "bg-warm-brown/95 backdrop-blur-md shadow-warm py-3"
           : "bg-transparent py-6"
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 flex items-center justify-between">
-        <a href="#" className="font-display text-xl font-bold text-cream">
+        <Link to="/" className="font-display text-xl font-bold text-cream">
           Spice <span className="text-saffron italic">Garden</span>
-        </a>
+        </Link>
 
-        {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
+            <NavLink
               key={link.label}
               href={link.href}
               className="text-cream/70 hover:text-saffron font-body text-sm tracking-wide transition-colors duration-300"
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </div>
 
-        {/* Mobile toggle */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           className="md:hidden text-cream"
@@ -57,7 +69,6 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile menu */}
       {menuOpen && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -65,14 +76,14 @@ const Navbar = () => {
           className="md:hidden bg-warm-brown/95 backdrop-blur-md px-4 pb-6 pt-2"
         >
           {navLinks.map((link) => (
-            <a
+            <NavLink
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
               className="block py-3 text-cream/70 hover:text-saffron font-body text-sm tracking-wide border-b border-cream/5"
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </motion.div>
       )}
