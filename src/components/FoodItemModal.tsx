@@ -221,7 +221,7 @@ const FoodItemModal = ({ item, imgSrc, open, onOpenChange, allItems = [] }: Food
 
           {/* Customer Reviews */}
           <div className="border-t border-border/30 pt-4">
-            <FoodReviews itemName={item.name} />
+            <FoodReviews itemName={item.name} menuItemId={item.id} />
           </div>
 
           {/* Recommended Pairings */}
