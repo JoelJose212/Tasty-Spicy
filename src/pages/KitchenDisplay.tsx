@@ -34,6 +34,7 @@ const getElapsedMinutes = (createdAt: string) => {
 };
 
 const KitchenDisplay = () => {
+  const navigate = useNavigate();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
