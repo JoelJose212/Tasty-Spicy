@@ -15,6 +15,7 @@ const Index = () => {
         <AboutSection />
       </div>
       <TodaysSpecial />
+      <TestimonialsSection />
       <div id="chefs">
         <ChefSection />
       </div>
