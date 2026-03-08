@@ -5,6 +5,7 @@ import FooterSection from "@/components/FooterSection";
 import ScrollToTop from "@/components/ScrollToTop";
 import menuHero from "@/assets/menu-hero.jpg";
 import { Flame, Star, Plus, Minus, Search, X, ShoppingBag } from "lucide-react";
+import FoodItemModal from "@/components/FoodItemModal";
 import { useCart } from "@/contexts/CartContext";
 import { useCustomToast } from "@/components/CustomToaster";
 import { supabase } from "@/integrations/supabase/client";
