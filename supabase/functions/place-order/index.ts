@@ -37,6 +37,7 @@ serve(async (req) => {
         items: items,
         total_amount: totalAmount,
         special_instructions: specialInstructions || null,
+        order_type: orderType || "dine-in",
         status: "confirmed",
       })
       .select()
