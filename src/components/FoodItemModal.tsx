@@ -209,6 +209,11 @@ const FoodItemModal = ({ item, imgSrc, open, onOpenChange, allItems = [] }: Food
             </motion.div>
           </AnimatePresence>
 
+          {/* Allergens & Nutrition */}
+          <div className="border-t border-border/30 pt-4">
+            <NutritionAllergenInfo itemName={item.name} servingMultiplier={serving.multiplier} />
+          </div>
+
           {/* Customize your dish */}
           <div className="border-t border-border/30 pt-4">
             <DishCustomization state={customization} onChange={setCustomization} />
