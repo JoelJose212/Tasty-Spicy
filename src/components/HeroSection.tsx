@@ -1,31 +1,64 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import heroImage from "@/assets/hero-restaurant.jpg";
 import { Clock, MapPin, Phone, UtensilsCrossed, CalendarDays, ChevronDown } from "lucide-react";
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Solid dark background */}
-      <div className="absolute inset-0 bg-warm-brown" />
-      <div className="absolute inset-0 bg-gradient-hero" />
+      {/* Rich layered background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-warm-brown via-[hsl(165_30%_8%)] to-[hsl(160_40%_6%)]" />
       
-      {/* Animated spice particles */}
+      {/* Radial glow accents */}
+      <div className="absolute inset-0">
+        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full bg-saffron/8 blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-gold/6 blur-[100px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-saffron/4 blur-[150px]" />
+      </div>
+
+      {/* Decorative ornamental rings */}
+      <motion.div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] md:w-[700px] md:h-[700px] rounded-full border border-saffron/10"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+      />
+      <motion.div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] md:w-[550px] md:h-[550px] rounded-full border border-cream/5"
+        animate={{ rotate: -360 }}
+        transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
+      />
+
+      {/* Subtle grid pattern overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `linear-gradient(hsl(150 25% 96% / 0.3) 1px, transparent 1px), linear-gradient(90deg, hsl(150 25% 96% / 0.3) 1px, transparent 1px)`,
+          backgroundSize: "60px 60px",
+        }}
+      />
+
+      {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(6)].map((_, i) => (
+        {[...Array(12)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 rounded-full bg-saffron/40"
-            style={{ left: `${15 + i * 15}%`, top: `${20 + (i % 3) * 25}%` }}
+            className={`absolute rounded-full ${i % 3 === 0 ? 'bg-saffron/30 w-1.5 h-1.5' : i % 3 === 1 ? 'bg-gold/20 w-1 h-1' : 'bg-cream/15 w-2 h-2'}`}
+            style={{ left: `${8 + i * 7.5}%`, top: `${15 + (i % 4) * 20}%` }}
             animate={{
-              y: [0, -30, 0],
-              opacity: [0.2, 0.6, 0.2],
+              y: [0, -40, 0],
+              x: [0, i % 2 === 0 ? 15 : -15, 0],
+              opacity: [0.2, 0.7, 0.2],
               scale: [1, 1.5, 1],
             }}
-            transition={{ duration: 3 + i * 0.5, repeat: Infinity, delay: i * 0.8, ease: "easeInOut" }}
+            transition={{ duration: 4 + i * 0.4, repeat: Infinity, delay: i * 0.6, ease: "easeInOut" }}
           />
         ))}
       </div>
+
+      {/* Corner ornaments */}
+      <div className="absolute top-8 left-8 w-20 h-20 border-t-2 border-l-2 border-saffron/15 rounded-tl-xl" />
+      <div className="absolute top-8 right-8 w-20 h-20 border-t-2 border-r-2 border-saffron/15 rounded-tr-xl" />
+      <div className="absolute bottom-8 left-8 w-20 h-20 border-b-2 border-l-2 border-saffron/15 rounded-bl-xl" />
+      <div className="absolute bottom-8 right-8 w-20 h-20 border-b-2 border-r-2 border-saffron/15 rounded-br-xl" />
 
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
         <motion.p
@@ -103,10 +136,10 @@ const HeroSection = () => {
             { icon: Clock, text: "Open Today: 11 AM – 10:30 PM" },
             { icon: MapPin, text: "123 Curry Lane, Mumbai" },
             { icon: Phone, text: "+91 98765 43210" },
-          ].map((item, i) => (
+          ].map((item) => (
             <motion.div
               key={item.text}
-              whileHover={{ scale: 1.05, color: "hsl(38 90% 55%)" }}
+              whileHover={{ scale: 1.05 }}
               className="flex items-center gap-2 px-4 py-2 rounded-full bg-cream/5 backdrop-blur-sm border border-cream/10 cursor-default transition-colors"
             >
               <item.icon className="w-3.5 h-3.5 text-saffron" />
