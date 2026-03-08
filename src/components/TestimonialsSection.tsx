@@ -65,6 +65,14 @@ const TestimonialsSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [activeIndex, setActiveIndex] = useState(0);
 
+  // Auto-play: cycle every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % 6);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section ref={ref} className="py-24 px-4 bg-warm-brown">
       <div className="max-w-6xl mx-auto">
