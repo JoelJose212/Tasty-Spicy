@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, ReactNode, useCallback } from "react";
 
+export type OrderType = "dine-in" | "parcel";
+
 export type CartItem = {
   name: string;
   price: number;
@@ -16,6 +18,9 @@ type CartContextType = {
   clearCart: () => void;
   totalItems: number;
   totalPrice: number;
+  discountedTotal: number;
+  orderType: OrderType;
+  setOrderType: (type: OrderType) => void;
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
 };
