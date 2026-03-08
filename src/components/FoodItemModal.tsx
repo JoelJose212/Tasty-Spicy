@@ -42,6 +42,7 @@ interface FoodItemModalProps {
   imgSrc: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  allItems?: MenuItem[];
 }
 
 const FoodItemModal = ({ item, imgSrc, open, onOpenChange }: FoodItemModalProps) => {
