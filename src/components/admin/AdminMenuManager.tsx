@@ -18,6 +18,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Plus, Pencil, Trash2, Flame, Leaf, Star, Search } from "lucide-react";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 type Category = { id: string; name: string; subtitle: string | null; sort_order: number };
 type MenuItem = {
@@ -222,10 +223,8 @@ const AdminMenuManager = () => {
               </div>
               <div><Label>Name</Label><Input value={itemForm.name} onChange={(e) => setItemForm({ ...itemForm, name: e.target.value })} placeholder="Dish name" /></div>
               <div><Label>Description</Label><Input value={itemForm.description || ""} onChange={(e) => setItemForm({ ...itemForm, description: e.target.value })} placeholder="Short description" /></div>
-              <div className="grid grid-cols-2 gap-4">
-                <div><Label>Price (₹)</Label><Input type="number" value={itemForm.price} onChange={(e) => setItemForm({ ...itemForm, price: Number(e.target.value) })} /></div>
-                <div><Label>Image URL</Label><Input value={itemForm.image_url || ""} onChange={(e) => setItemForm({ ...itemForm, image_url: e.target.value })} placeholder="https://..." /></div>
-              </div>
+              <div><Label>Price (₹)</Label><Input type="number" value={itemForm.price} onChange={(e) => setItemForm({ ...itemForm, price: Number(e.target.value) })} /></div>
+              <ImageUpload bucket="food-images" currentUrl={itemForm.image_url || ""} onUrlChange={(url) => setItemForm({ ...itemForm, image_url: url })} label="Dish Image" />
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex items-center gap-2"><Switch checked={itemForm.is_veg} onCheckedChange={(v) => setItemForm({ ...itemForm, is_veg: v })} /><Label>Vegetarian</Label></div>
                 <div className="flex items-center gap-2"><Switch checked={itemForm.is_spicy} onCheckedChange={(v) => setItemForm({ ...itemForm, is_spicy: v })} /><Label>Spicy</Label></div>

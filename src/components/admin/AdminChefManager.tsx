@@ -14,6 +14,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Plus, Pencil, Trash2, ChefHat, Award } from "lucide-react";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 type Chef = {
   id: string; name: string; role: string; specialty: string | null;
@@ -113,7 +114,7 @@ const AdminChefManager = () => {
               <div><Label>Role</Label><Input value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} placeholder="e.g. Head Chef" /></div>
               <div><Label>Specialty</Label><Input value={form.specialty} onChange={(e) => setForm({ ...form, specialty: e.target.value })} placeholder="e.g. North Indian Cuisine" /></div>
               <div><Label>Experience</Label><Input value={form.experience} onChange={(e) => setForm({ ...form, experience: e.target.value })} placeholder="e.g. 18 years" /></div>
-              <div><Label>Image URL</Label><Input value={form.image_url} onChange={(e) => setForm({ ...form, image_url: e.target.value })} placeholder="https://..." /></div>
+              <ImageUpload bucket="chef-images" currentUrl={form.image_url} onUrlChange={(url) => setForm({ ...form, image_url: url })} label="Chef Photo" />
               <div className="flex items-center gap-2">
                 <Switch checked={form.is_active} onCheckedChange={(v) => setForm({ ...form, is_active: v })} />
                 <Label>Active</Label>
