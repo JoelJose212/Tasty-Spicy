@@ -1,5 +1,5 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { supabase } from "@/integrations/supabase/client";
 import { ChefHat, Clock, Award } from "lucide-react";
@@ -25,24 +25,22 @@ type Chef = {
 };
 
 const ChefSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [chefs, setChefs] = useState<Chef[]>([]);
   const [hoveredChef, setHoveredChef] = useState<string | null>(null);
   const isMobile = useIsMobile();
 
   useEffect(() => {
-    const fetch = async () => {
+    const fetchChefs = async () => {
       const { data } = await supabase.from("chefs").select("*").eq("is_active", true).order("sort_order");
       setChefs((data as unknown as Chef[]) || []);
     };
-    fetch();
+    fetchChefs();
   }, []);
 
   if (chefs.length === 0) return null;
 
   return (
-    <section ref={ref} className="py-24 px-4 bg-background relative overflow-hidden">
+    <section className="py-24 px-4 bg-background relative overflow-hidden">
       {/* Decorative background */}
       <div className="absolute top-0 left-0 w-72 h-72 bg-saffron/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-48 h-48 bg-primary/5 rounded-full translate-x-1/3 translate-y-1/3" />
@@ -50,7 +48,8 @@ const ChefSection = () => {
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
@@ -71,8 +70,9 @@ const ChefSection = () => {
               <motion.div
                 key={chef.id}
                 initial={{ opacity: 0, y: 40 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.7, delay: 0.2 + i * 0.15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ duration: 0.7, delay: i * 0.15 }}
                 onHoverStart={() => setHoveredChef(chef.id)}
                 onHoverEnd={() => setHoveredChef(null)}
                 className="group text-center"
