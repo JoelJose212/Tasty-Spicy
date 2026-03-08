@@ -6,6 +6,7 @@ import { useCart } from "@/contexts/CartContext";
 import CheckoutFormComponent from "@/components/CheckoutForm";
 
 const CartDrawer = () => {
+  const navigate = useNavigate();
   const { items, isCartOpen, setIsCartOpen, updateQuantity, removeItem, clearCart, totalItems, totalPrice, discountedTotal, orderType, setOrderType } = useCart();
   const [view, setView] = useState<"cart" | "checkout" | "success">("cart");
   const [orderId, setOrderId] = useState("");
