@@ -174,6 +174,14 @@ const KitchenDisplay = () => {
             <Button
               variant="ghost"
               size="sm"
+              onClick={() => navigate("/admin")}
+              className="text-white/60 hover:text-white hover:bg-white/10"
+            >
+              <ArrowLeft className="w-4 h-4 mr-1" /> Admin
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => setSoundEnabled(!soundEnabled)}
               className="text-white/60 hover:text-white hover:bg-white/10"
             >
