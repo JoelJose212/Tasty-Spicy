@@ -245,6 +245,18 @@ const KitchenDisplay = () => {
                             <span className={`font-display text-xs font-bold tracking-wider ${cfg.color}`}>
                               {cfg.label}
                             </span>
+                            {/* Order Type Badge */}
+                            <span className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold font-display tracking-wide ${
+                              order.order_type === "parcel"
+                                ? "bg-purple-500/20 text-purple-300 border border-purple-500/30"
+                                : "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
+                            }`}>
+                              {order.order_type === "parcel" ? (
+                                <><PackageCheck className="w-3 h-3" /> PARCEL</>
+                              ) : (
+                                <><UtensilsCrossed className="w-3 h-3" /> DINE-IN</>
+                              )}
+                            </span>
                           </div>
                           <div className="flex items-center gap-1.5">
                             <Timer className={`w-3 h-3 ${isUrgent ? "text-red-400" : "text-white/40"}`} />
