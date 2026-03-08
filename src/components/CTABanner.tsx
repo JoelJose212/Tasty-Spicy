@@ -78,7 +78,7 @@ const CTABanner = () => {
 
 const CTACard = ({ icon: Icon, title, desc, accent }: { icon: any; title: string; desc: string; accent: boolean }) => (
   <motion.div
-    whileHover={{ y: -6, boxShadow: "0 12px 40px -12px hsl(25 80% 28% / 0.25)" }}
+    whileHover={{ y: -6, boxShadow: "0 12px 40px -12px hsl(160 50% 22% / 0.25)" }}
     className={`p-8 rounded-xl text-center border transition-all duration-300 cursor-pointer ${
       accent
         ? "bg-primary text-primary-foreground border-primary shadow-warm"

@@ -78,7 +78,7 @@ const HeroSection = () => {
         >
           <Link to="/menu">
             <motion.button
-              whileHover={{ scale: 1.05, boxShadow: "0 8px 30px -8px hsl(38 90% 55% / 0.5)" }}
+              whileHover={{ scale: 1.05, boxShadow: "0 8px 30px -8px hsl(160 55% 38% / 0.5)" }}
               whileTap={{ scale: 0.97 }}
               className="flex items-center gap-2.5 px-8 py-4 bg-saffron text-warm-brown font-display font-semibold text-lg rounded-full shadow-gold transition-colors duration-300 hover:bg-gold"
             >
@@ -88,7 +88,7 @@ const HeroSection = () => {
           </Link>
           <Link to="/reservations">
             <motion.button
-              whileHover={{ scale: 1.05, borderColor: "hsl(38 90% 55%)" }}
+              whileHover={{ scale: 1.05, borderColor: "hsl(160 55% 38%)" }}
               whileTap={{ scale: 0.97 }}
               className="flex items-center gap-2.5 px-8 py-4 border-2 border-cream/30 text-cream font-display font-semibold text-lg rounded-full backdrop-blur-sm hover:bg-cream/10 transition-all duration-300"
             >
