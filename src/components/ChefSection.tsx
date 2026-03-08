@@ -5,11 +5,17 @@ import { ChefHat, Clock, Award } from "lucide-react";
 import chef1 from "@/assets/chef-1.jpg";
 import chef2 from "@/assets/chef-2.jpg";
 import chef3 from "@/assets/chef-3.jpg";
+import chef4 from "@/assets/chef-4.jpg";
+import chef5 from "@/assets/chef-5.jpg";
+import chef6 from "@/assets/chef-6.jpg";
 
 const fallbackImages: Record<string, string> = {
   "Chef Arjun Sharma": chef1,
   "Chef Priya Nair": chef2,
   "Chef Rohan Patel": chef3,
+  "Chef Meera Iyer": chef4,
+  "Chef Vikram Singh": chef5,
+  "Chef Ananya Das": chef6,
 };
 
 type Chef = {
