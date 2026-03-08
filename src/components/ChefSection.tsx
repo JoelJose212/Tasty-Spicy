@@ -29,6 +29,7 @@ const ChefSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [chefs, setChefs] = useState<Chef[]>([]);
   const [hoveredChef, setHoveredChef] = useState<string | null>(null);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const fetch = async () => {
