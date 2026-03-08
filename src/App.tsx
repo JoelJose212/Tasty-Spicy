@@ -14,6 +14,7 @@ import MenuPage from "./pages/MenuPage";
 import ReservationPage from "./pages/ReservationPage";
 import LoginPage from "./pages/LoginPage";
 import AdminDashboard from "./pages/AdminDashboard";
+import KitchenDisplay from "./pages/KitchenDisplay";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
