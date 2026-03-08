@@ -61,7 +61,7 @@ const ChefSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
           {chefs.map((chef, i) => {
             const imgSrc = chef.image_url || fallbackImages[chef.name] || chef1;
             const isHovered = hoveredChef === chef.id;
