@@ -103,7 +103,7 @@ const AdminDashboard = () => {
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => { setActiveTab(item.id); if (item.id === "orders") setUnreadOrders(0); }}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-200 group relative overflow-hidden ${
                   isActive
                     ? "bg-saffron/10 text-foreground shadow-sm"
