@@ -31,7 +31,7 @@ type MenuCategory = {
   items: MenuItem[];
 };
 
-const CategorySection = ({ category, index }: { category: MenuCategory; index: number }) => {
+const CategorySection = ({ category, index, allMenuItems }: { category: MenuCategory; index: number; allMenuItems: MenuItem[] }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const { items, addItem, updateQuantity } = useCart();
@@ -146,6 +146,7 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
           imgSrc={selectedItem?.imgSrc || ""}
           open={!!selectedItem}
           onOpenChange={(open) => !open && setSelectedItem(null)}
+          allItems={allMenuItems}
         />
       </div>
     </section>
@@ -293,7 +294,7 @@ const MenuPage = () => {
         </div>
       ) : (
         filteredMenuData.map((category, i) => (
-          <CategorySection key={category.id} category={category} index={i} />
+          <CategorySection key={category.id} category={category} index={i} allMenuItems={menuData.flatMap(c => c.items)} />
         ))
       )}
 

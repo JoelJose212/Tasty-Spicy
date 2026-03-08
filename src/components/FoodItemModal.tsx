@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Flame, Star, Minus, Plus, Users, Weight, UtensilsCrossed, ChefHat } from "lucide-react";
+import { Flame, Star, Minus, Plus, Users, Weight, UtensilsCrossed, ChefHat, Sparkles } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useCustomToast } from "@/components/CustomToaster";
+import { getFoodImage } from "@/lib/foodImages";
 
 type MenuItem = {
   id: string;
@@ -42,9 +43,10 @@ interface FoodItemModalProps {
   imgSrc: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  allItems?: MenuItem[];
 }
 
-const FoodItemModal = ({ item, imgSrc, open, onOpenChange }: FoodItemModalProps) => {
+const FoodItemModal = ({ item, imgSrc, open, onOpenChange, allItems = [] }: FoodItemModalProps) => {
   const [selectedServing, setSelectedServing] = useState(1);
   const [quantity, setQuantity] = useState(1);
   const { addItem } = useCart();
@@ -229,5 +231,115 @@ const FoodItemModal = ({ item, imgSrc, open, onOpenChange }: FoodItemModalProps)
     </Dialog>
   );
 };
+
+// --- Recommended Pairings Sub-component ---
+const pairingRules: Record<string, string[]> = {
+  // Main courses pair with breads, drinks, desserts
+  "Butter Chicken": ["Butter Naan", "Garlic Naan", "Mango Lassi", "Gulab Jamun"],
+  "Dal Makhani": ["Lachha Paratha", "Butter Naan", "Sweet Lassi", "Rasmalai"],
+  "Palak Paneer": ["Garlic Naan", "Missi Roti", "Fresh Lime Soda", "Gajar Ka Halwa"],
+  "Paneer Lababdar": ["Cheese Naan", "Lachha Paratha", "Masala Chai", "Kulfi Falooda"],
+  "Chicken Biryani": ["Mango Lassi", "Rasmalai", "Paneer Tikka"],
+  "Lamb Rogan Josh": ["Tandoori Roti", "Garlic Naan", "Thandai", "Phirni"],
+  "Mutton Korma": ["Butter Naan", "Lachha Paratha", "Sweet Lassi", "Jalebi with Rabri"],
+  "Egg Curry": ["Tandoori Roti", "Lachha Paratha", "Masala Chai"],
+  "Fish Curry Goan": ["Tandoori Roti", "Fresh Lime Soda", "Kulfi Falooda"],
+  "Chole Bhature": ["Mango Lassi", "Sweet Lassi", "Gulab Jamun"],
+  "Paneer Tikka": ["Garlic Naan", "Fresh Lime Soda", "Masala Chai"],
+  "Chicken Malai Kebab": ["Cheese Naan", "Mango Lassi", "Rasmalai"],
+  "Hara Bhara Kebab": ["Garlic Naan", "Fresh Lime Soda", "Masala Chai"],
+  "Mutton Seekh Kebab": ["Butter Naan", "Thandai", "Gajar Ka Halwa"],
+  "Fish Amritsari": ["Fresh Lime Soda", "Garlic Naan", "Kulfi Falooda"],
+  "Prawn Koliwada": ["Garlic Naan", "Fresh Lime Soda", "Mango Lassi"],
+  "Samosa": ["Masala Chai", "Fresh Lime Soda"],
+  "Dahi Ke Sholay": ["Masala Chai", "Sweet Lassi"],
+  // Breads pair with mains
+  "Butter Naan": ["Butter Chicken", "Dal Makhani", "Paneer Lababdar"],
+  "Garlic Naan": ["Palak Paneer", "Lamb Rogan Josh", "Butter Chicken"],
+  "Cheese Naan": ["Chicken Malai Kebab", "Paneer Lababdar", "Mutton Korma"],
+  "Tandoori Roti": ["Lamb Rogan Josh", "Egg Curry", "Dal Makhani"],
+  "Lachha Paratha": ["Mutton Korma", "Dal Makhani", "Palak Paneer"],
+  "Missi Roti": ["Palak Paneer", "Dal Makhani", "Chole Bhature"],
+  // Drinks pair with starters/mains
+  "Mango Lassi": ["Chicken Biryani", "Butter Chicken", "Samosa"],
+  "Sweet Lassi": ["Chole Bhature", "Dal Makhani", "Paneer Tikka"],
+  "Masala Chai": ["Samosa", "Paneer Tikka", "Dahi Ke Sholay"],
+  "Filter Coffee": ["Samosa", "Gajar Ka Halwa", "Rasmalai"],
+  "Fresh Lime Soda": ["Fish Amritsari", "Paneer Tikka", "Hara Bhara Kebab"],
+  "Thandai": ["Lamb Rogan Josh", "Mutton Seekh Kebab", "Jalebi with Rabri"],
+  // Desserts pair with mains
+  "Gulab Jamun": ["Butter Chicken", "Chicken Biryani", "Masala Chai"],
+  "Rasmalai": ["Chicken Malai Kebab", "Dal Makhani", "Filter Coffee"],
+  "Kulfi Falooda": ["Fish Curry Goan", "Palak Paneer", "Masala Chai"],
+  "Gajar Ka Halwa": ["Palak Paneer", "Mutton Seekh Kebab", "Masala Chai"],
+  "Jalebi with Rabri": ["Mutton Korma", "Thandai", "Chole Bhature"],
+  "Phirni": ["Lamb Rogan Josh", "Chicken Biryani", "Thandai"],
+};
+
+function RecommendedPairings({ currentItem, allItems, onSelect }: { currentItem: MenuItem; allItems: MenuItem[]; onSelect: (item: MenuItem) => void }) {
+  const pairings = useMemo(() => {
+    const ruleNames = pairingRules[currentItem.name] || [];
+    const matched = ruleNames
+      .map((name) => allItems.find((i) => i.name === name && i.is_available))
+      .filter(Boolean) as MenuItem[];
+    if (matched.length >= 2) return matched.slice(0, 3);
+    // Fallback: pick from different category
+    const fallback = allItems
+      .filter((i) => i.category_id !== currentItem.category_id && i.is_available && i.id !== currentItem.id)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 3);
+    return [...matched, ...fallback].slice(0, 3);
+  }, [currentItem, allItems]);
+
+  if (pairings.length === 0) return null;
+
+  return (
+    <div>
+      <h3 className="font-display text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+        <Sparkles className="w-4 h-4 text-saffron" /> Recommended Pairings
+      </h3>
+      <div className="flex gap-2 overflow-x-auto pb-1">
+        {pairings.map((p) => {
+          const pImg = p.image_url || getFoodImage(p.name) || "";
+          return (
+            <motion.button
+              key={p.id}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => onSelect(p)}
+              className="flex-shrink-0 w-[140px] rounded-xl border border-border/50 bg-muted/30 hover:border-saffron/50 hover:bg-saffron/5 transition-all duration-300 overflow-hidden text-left"
+            >
+              {pImg && (
+                <div className="h-20 w-full overflow-hidden">
+                  <img src={pImg} alt={p.name} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+              )}
+              <div className="p-2">
+                <div className="flex items-center gap-1 mb-0.5">
+                  {p.is_veg ? (
+                    <span className="w-3 h-3 rounded-sm border border-green-600 flex items-center justify-center flex-shrink-0">
+                      <span className="w-1 h-1 rounded-full bg-green-600" />
+                    </span>
+                  ) : (
+                    <span className="w-3 h-3 rounded-sm border border-spice-red flex items-center justify-center flex-shrink-0">
+                      <span className="w-1 h-1 rounded-full bg-spice-red" />
+                    </span>
+                  )}
+                  <p className="font-display text-[11px] font-semibold text-foreground truncate">{p.name}</p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-xs font-bold text-saffron">₹{p.price}</span>
+                  <span className="text-[10px] text-saffron font-display font-semibold flex items-center gap-0.5">
+                    <Plus className="w-2.5 h-2.5" /> Add
+                  </span>
+                </div>
+              </div>
+            </motion.button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export default FoodItemModal;
