@@ -118,7 +118,7 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
                       <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        onClick={() => handleAdd(item, imgSrc)}
+                        onClick={(e) => { e.stopPropagation(); handleAdd(item, imgSrc); }}
                         className="flex items-center gap-1.5 bg-saffron/10 text-saffron hover:bg-saffron hover:text-warm-brown px-4 py-1.5 rounded-full font-display text-sm font-semibold transition-all duration-300"
                       >
                         <Plus className="w-3.5 h-3.5" /> ADD
