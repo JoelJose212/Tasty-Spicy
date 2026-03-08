@@ -7,6 +7,7 @@ import { useCustomToast } from "@/components/CustomToaster";
 import { getFoodImage } from "@/lib/foodImages";
 import DishCustomization, { type CustomizationState } from "@/components/DishCustomization";
 import FoodReviews from "@/components/FoodReviews";
+import NutritionAllergenInfo from "@/components/NutritionAllergenInfo";
 
 type MenuItem = {
   id: string;
