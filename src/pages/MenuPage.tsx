@@ -77,7 +77,8 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.1 + i * 0.05 }}
                 whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className={`group flex gap-4 p-4 rounded-xl bg-card hover:shadow-warm transition-all duration-300 border border-border/30 ${!item.is_available ? 'opacity-50' : ''}`}
+                onClick={() => item.is_available && setSelectedItem({ item, imgSrc })}
+                className={`group flex gap-4 p-4 rounded-xl bg-card hover:shadow-warm transition-all duration-300 border border-border/30 cursor-pointer ${!item.is_available ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
                 {imgSrc && (
                   <div className="w-28 h-28 md:w-32 md:h-32 flex-shrink-0 rounded-xl overflow-hidden relative">
