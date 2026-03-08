@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import menuHero from "@/assets/menu-hero.jpg";
-import { Flame, Star, Plus, Minus, ShoppingBag } from "lucide-react";
+import { Flame, Star, Plus, Minus, ShoppingBag, Search, X } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 
 // Starters
@@ -257,6 +257,22 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
 
 const MenuPage = () => {
   const [activeCategory, setActiveCategory] = useState("starters");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [dietFilter, setDietFilter] = useState<"all" | "veg" | "nonveg">("all");
+
+  const filteredMenuData = menuData
+    .map((category) => ({
+      ...category,
+      items: category.items.filter((item) => {
+        const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesDiet =
+          dietFilter === "all" ||
+          (dietFilter === "veg" && item.isVeg) ||
+          (dietFilter === "nonveg" && !item.isVeg);
+        return matchesSearch && matchesDiet;
+      }),
+    }))
+    .filter((category) => category.items.length > 0);
 
   return (
     <div className="min-h-screen bg-background">
@@ -292,23 +308,85 @@ const MenuPage = () => {
         </div>
       </section>
 
-      {/* Sticky category nav */}
+      {/* Sticky category nav + search/filter */}
       <div className="sticky top-[60px] z-40 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 flex items-center gap-1 overflow-x-auto py-3 scrollbar-hide">
-          {menuData.map((cat) => (
-            <a
-              key={cat.id}
-              href={`#${cat.id}`}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`px-5 py-2 rounded-full font-body text-sm whitespace-nowrap transition-all duration-300 ${
-                activeCategory === cat.id
-                  ? "bg-primary text-primary-foreground shadow-warm"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
-            >
-              {cat.title}
-            </a>
-          ))}
+        <div className="max-w-6xl mx-auto px-4 py-3 space-y-3">
+          {/* Search + diet filter row */}
+          <div className="flex items-center gap-3">
+            <div className="relative flex-1 max-w-md">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <input
+                type="text"
+                placeholder="Search dishes..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-9 py-2 rounded-full bg-muted border border-border text-foreground font-body text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-saffron/50 transition-all"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={() => setDietFilter("all")}
+                className={`px-4 py-2 rounded-full font-body text-xs font-medium transition-all duration-300 ${
+                  dietFilter === "all"
+                    ? "bg-primary text-primary-foreground shadow-warm"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                All
+              </button>
+              <button
+                onClick={() => setDietFilter("veg")}
+                className={`px-4 py-2 rounded-full font-body text-xs font-medium transition-all duration-300 flex items-center gap-1.5 ${
+                  dietFilter === "veg"
+                    ? "bg-green-700 text-cream shadow-warm"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                <span className="w-3 h-3 rounded-sm border-2 border-current flex items-center justify-center">
+                  <span className="w-1 h-1 rounded-full bg-current" />
+                </span>
+                Veg
+              </button>
+              <button
+                onClick={() => setDietFilter("nonveg")}
+                className={`px-4 py-2 rounded-full font-body text-xs font-medium transition-all duration-300 flex items-center gap-1.5 ${
+                  dietFilter === "nonveg"
+                    ? "bg-spice-red text-cream shadow-warm"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                <span className="w-3 h-3 rounded-sm border-2 border-current flex items-center justify-center">
+                  <span className="w-1 h-1 rounded-full bg-current" />
+                </span>
+                Non-Veg
+              </button>
+            </div>
+          </div>
+          {/* Category nav */}
+          <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
+            {filteredMenuData.map((cat) => (
+              <a
+                key={cat.id}
+                href={`#${cat.id}`}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`px-5 py-2 rounded-full font-body text-sm whitespace-nowrap transition-all duration-300 ${
+                  activeCategory === cat.id
+                    ? "bg-primary text-primary-foreground shadow-warm"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                {cat.title}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -335,9 +413,16 @@ const MenuPage = () => {
       </div>
 
       {/* Menu sections */}
-      {menuData.map((category, i) => (
-        <CategorySection key={category.id} category={category} index={i} />
-      ))}
+      {filteredMenuData.length === 0 ? (
+        <div className="py-24 text-center">
+          <p className="font-display text-2xl text-muted-foreground">No dishes found</p>
+          <p className="font-body text-sm text-muted-foreground mt-2">Try a different search or filter</p>
+        </div>
+      ) : (
+        filteredMenuData.map((category, i) => (
+          <CategorySection key={category.id} category={category} index={i} />
+        ))
+      )}
 
       <FooterSection />
     </div>
