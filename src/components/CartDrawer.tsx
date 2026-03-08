@@ -129,7 +129,26 @@ const CartDrawer = () => {
                         </div>
                       </div>
 
-                      {/* Cart Items */}
+                      {/* Estimated Prep Time */}
+                      <motion.div
+                        key={orderType}
+                        initial={{ opacity: 0, y: -5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="flex items-center gap-3 p-3 rounded-lg bg-saffron/5 border border-saffron/20"
+                      >
+                        <Clock className="w-5 h-5 text-saffron flex-shrink-0" />
+                        <div>
+                          <p className="font-display text-sm font-semibold text-foreground">
+                            Est. {orderType === "dine-in" ? "25–35" : "15–20"} mins
+                          </p>
+                          <p className="text-xs text-muted-foreground font-body">
+                            {orderType === "dine-in"
+                              ? "Freshly prepared & served to your table"
+                              : "Packed hot & ready for pickup"}
+                          </p>
+                        </div>
+                      </motion.div>
+
                       {items.map((item) => (
                         <motion.div
                           key={item.name}
