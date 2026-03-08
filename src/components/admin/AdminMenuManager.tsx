@@ -173,6 +173,7 @@ const AdminMenuManager = () => {
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>{editingCat ? "Edit Category" : "New Category"}</DialogTitle>
+                <DialogDescription>{editingCat ? "Update category details." : "Create a new menu category."}</DialogDescription>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
