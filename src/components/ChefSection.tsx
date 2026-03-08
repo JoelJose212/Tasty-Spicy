@@ -1,11 +1,11 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { ChefHat, Clock, Award } from "lucide-react";
 import chef1 from "@/assets/chef-1.jpg";
 import chef2 from "@/assets/chef-2.jpg";
 import chef3 from "@/assets/chef-3.jpg";
 
-// Fallback images for seeded chefs
 const fallbackImages: Record<string, string> = {
   "Chef Arjun Sharma": chef1,
   "Chef Priya Nair": chef2,
@@ -21,6 +21,7 @@ const ChefSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [chefs, setChefs] = useState<Chef[]>([]);
+  const [hoveredChef, setHoveredChef] = useState<string | null>(null);
 
   useEffect(() => {
     const fetch = async () => {
@@ -33,8 +34,12 @@ const ChefSection = () => {
   if (chefs.length === 0) return null;
 
   return (
-    <section ref={ref} className="py-24 px-4 bg-background">
-      <div className="max-w-6xl mx-auto">
+    <section ref={ref} className="py-24 px-4 bg-background relative overflow-hidden">
+      {/* Decorative background */}
+      <div className="absolute top-0 left-0 w-72 h-72 bg-saffron/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
+      <div className="absolute bottom-0 right-0 w-48 h-48 bg-primary/5 rounded-full translate-x-1/3 translate-y-1/3" />
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -53,23 +58,55 @@ const ChefSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {chefs.map((chef, i) => {
             const imgSrc = chef.image_url || fallbackImages[chef.name] || chef1;
+            const isHovered = hoveredChef === chef.id;
             return (
               <motion.div
                 key={chef.id}
                 initial={{ opacity: 0, y: 40 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.7, delay: 0.2 + i * 0.15 }}
+                onHoverStart={() => setHoveredChef(chef.id)}
+                onHoverEnd={() => setHoveredChef(null)}
                 className="group text-center"
               >
-                <div className="relative mb-6 overflow-hidden rounded-lg shadow-warm">
-                  <img src={imgSrc} alt={chef.name} className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-warm-brown/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-6">
-                    <span className="text-cream font-body text-sm">{chef.experience} of experience</span>
+                <motion.div
+                  whileHover={{ y: -8 }}
+                  className="relative mb-6 overflow-hidden rounded-2xl shadow-warm"
+                >
+                  <img src={imgSrc} alt={chef.name} className="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-700" />
+
+                  {/* Gradient overlay always visible at bottom */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-warm-brown/90 via-warm-brown/20 to-transparent" />
+
+                  {/* Info overlay */}
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <h3 className="font-display text-xl font-semibold text-cream mb-1">{chef.name}</h3>
+                    <p className="text-saffron font-body text-sm font-medium mb-3">{chef.role}</p>
+
+                    {/* Details that appear on hover */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={isHovered ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                      transition={{ duration: 0.3 }}
+                      className="space-y-2"
+                    >
+                      <div className="flex items-center gap-2 text-cream/80 text-sm font-body">
+                        <ChefHat className="w-4 h-4 text-saffron" />
+                        <span>{chef.specialty}</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-cream/80 text-sm font-body">
+                        <Clock className="w-4 h-4 text-saffron" />
+                        <span>{chef.experience} of experience</span>
+                      </div>
+                    </motion.div>
                   </div>
-                </div>
-                <h3 className="font-display text-xl font-semibold text-foreground mb-1">{chef.name}</h3>
-                <p className="text-saffron font-body text-sm font-medium mb-2">{chef.role}</p>
-                <p className="text-muted-foreground font-body text-sm">{chef.specialty}</p>
+
+                  {/* Badge */}
+                  <div className="absolute top-4 right-4 bg-saffron/90 backdrop-blur-sm text-warm-brown text-[10px] font-display font-bold px-3 py-1.5 rounded-full flex items-center gap-1">
+                    <Award className="w-3 h-3" />
+                    Expert
+                  </div>
+                </motion.div>
               </motion.div>
             );
           })}

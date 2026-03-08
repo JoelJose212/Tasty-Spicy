@@ -1,7 +1,10 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Clock, Utensils, Star } from "lucide-react";
+import { Clock, Utensils, Star, Award, Leaf, Heart } from "lucide-react";
+
+import butterChicken from "@/assets/food/butter-chicken.jpg";
+import paneerTikka from "@/assets/food/paneer-tikka.jpg";
+import chickenBiryani from "@/assets/food/chicken-biryani.jpg";
 
 const hours = [
   { day: "Monday – Friday", time: "11:00 AM – 10:30 PM" },
@@ -10,17 +13,26 @@ const hours = [
 ];
 
 const highlights = [
-  { icon: Utensils, label: "50+ Authentic Dishes", desc: "From classic curries to royal biryanis" },
-  { icon: Star, label: "Award Winning", desc: "Best Indian Restaurant 2025" },
-  { icon: Clock, label: "25 Years of Legacy", desc: "Serving love since 1999" },
+  { icon: Utensils, label: "50+ Authentic Dishes", desc: "From classic curries to royal biryanis", color: "text-saffron", bg: "bg-saffron/10" },
+  { icon: Award, label: "Award Winning", desc: "Best Indian Restaurant 2025", color: "text-gold", bg: "bg-gold/10" },
+  { icon: Clock, label: "25 Years of Legacy", desc: "Serving love since 1999", color: "text-primary", bg: "bg-primary/10" },
 ];
+
+const stats = [
+  { value: "50+", label: "Dishes" },
+  { value: "25", label: "Years" },
+  { value: "10K+", label: "Happy Guests" },
+  { value: "4.9", label: "Rating" },
+];
+
+const galleryImages = [butterChicken, paneerTikka, chickenBiryani];
 
 const AboutSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-24 px-4 bg-background">
+    <section ref={ref} className="py-24 px-4 bg-background overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -39,7 +51,29 @@ const AboutSection = () => {
           </p>
         </motion.div>
 
-        {/* Highlights */}
+        {/* Stats Counter */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"
+        >
+          {stats.map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
+              whileHover={{ y: -4, scale: 1.03 }}
+              className="text-center py-6 px-4 bg-card rounded-xl border border-border/50 shadow-sm hover:shadow-warm transition-all duration-300"
+            >
+              <p className="font-display text-3xl md:text-4xl font-bold text-gradient-gold">{stat.value}</p>
+              <p className="text-muted-foreground font-body text-sm mt-1">{stat.label}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Highlights with enhanced cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
           {highlights.map((item, i) => (
             <motion.div
@@ -47,33 +81,69 @@ const AboutSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 + i * 0.15 }}
-              className="text-center p-8 bg-card rounded-lg shadow-warm border border-border/50"
+              whileHover={{ y: -6, boxShadow: "0 12px 40px -12px hsl(25 80% 28% / 0.2)" }}
+              className="text-center p-8 bg-card rounded-xl shadow-sm border border-border/50 transition-all duration-300 cursor-default group"
             >
-              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-saffron/10 flex items-center justify-center">
-                <item.icon className="w-6 h-6 text-saffron" />
-              </div>
-              <h3 className="font-display text-xl font-semibold text-foreground mb-2">{item.label}</h3>
+              <motion.div
+                whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
+                transition={{ duration: 0.5 }}
+                className={`w-16 h-16 mx-auto mb-5 rounded-2xl ${item.bg} flex items-center justify-center`}
+              >
+                <item.icon className={`w-7 h-7 ${item.color}`} />
+              </motion.div>
+              <h3 className="font-display text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">{item.label}</h3>
               <p className="text-muted-foreground font-body text-sm">{item.desc}</p>
             </motion.div>
           ))}
         </div>
+
+        {/* Mini Gallery */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="grid grid-cols-3 gap-3 mb-20 max-w-3xl mx-auto"
+        >
+          {galleryImages.map((img, i) => (
+            <motion.div
+              key={i}
+              whileHover={{ scale: 1.05 }}
+              className="rounded-xl overflow-hidden shadow-warm aspect-square"
+            >
+              <img src={img} alt={`Gallery ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
+            </motion.div>
+          ))}
+        </motion.div>
 
         {/* Opening Hours */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="max-w-md mx-auto bg-warm-brown rounded-lg p-10 text-center shadow-warm"
+          className="max-w-md mx-auto bg-warm-brown rounded-2xl p-10 text-center shadow-warm relative overflow-hidden"
         >
-          <h3 className="font-display text-2xl font-semibold text-cream mb-6">Opening Hours</h3>
-          <div className="w-12 h-0.5 bg-saffron mx-auto mb-6" />
-          <div className="space-y-4">
-            {hours.map((h) => (
-              <div key={h.day} className="flex justify-between items-center text-cream/80 font-body text-sm">
-                <span>{h.day}</span>
-                <span className="text-saffron font-medium">{h.time}</span>
-              </div>
-            ))}
+          {/* Decorative corner */}
+          <div className="absolute top-0 right-0 w-24 h-24 bg-saffron/5 rounded-bl-full" />
+          <div className="absolute bottom-0 left-0 w-16 h-16 bg-saffron/5 rounded-tr-full" />
+
+          <div className="relative z-10">
+            <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-saffron/10 flex items-center justify-center">
+              <Clock className="w-6 h-6 text-saffron" />
+            </div>
+            <h3 className="font-display text-2xl font-semibold text-cream mb-6">Opening Hours</h3>
+            <div className="w-12 h-0.5 bg-saffron mx-auto mb-6" />
+            <div className="space-y-4">
+              {hours.map((h) => (
+                <motion.div
+                  key={h.day}
+                  whileHover={{ x: 4 }}
+                  className="flex justify-between items-center text-cream/80 font-body text-sm px-2 py-1 rounded-lg hover:bg-cream/5 transition-colors cursor-default"
+                >
+                  <span>{h.day}</span>
+                  <span className="text-saffron font-medium">{h.time}</span>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>
