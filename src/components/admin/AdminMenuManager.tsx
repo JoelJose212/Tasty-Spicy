@@ -238,6 +238,7 @@ const AdminMenuManager = () => {
             <DialogContent className="max-h-[85vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>{editingItem ? "Edit Item" : "New Menu Item"}</DialogTitle>
+                <DialogDescription>{editingItem ? "Update menu item details." : "Add a new dish to the menu."}</DialogDescription>
               </DialogHeader>
               <div className="space-y-4">
                 <div>

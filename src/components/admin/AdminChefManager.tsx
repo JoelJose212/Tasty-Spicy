@@ -94,6 +94,7 @@ const AdminChefManager = () => {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>{editing ? "Edit Chef" : "New Chef"}</DialogTitle>
+              <DialogDescription>{editing ? "Update chef profile details." : "Add a new chef to the team."}</DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
               <div><Label>Name</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Chef name" /></div>
