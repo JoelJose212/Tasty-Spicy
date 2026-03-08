@@ -413,9 +413,16 @@ const MenuPage = () => {
       </div>
 
       {/* Menu sections */}
-      {menuData.map((category, i) => (
-        <CategorySection key={category.id} category={category} index={i} />
-      ))}
+      {filteredMenuData.length === 0 ? (
+        <div className="py-24 text-center">
+          <p className="font-display text-2xl text-muted-foreground">No dishes found</p>
+          <p className="font-body text-sm text-muted-foreground mt-2">Try a different search or filter</p>
+        </div>
+      ) : (
+        filteredMenuData.map((category, i) => (
+          <CategorySection key={category.id} category={category} index={i} />
+        ))
+      )}
 
       <FooterSection />
     </div>
