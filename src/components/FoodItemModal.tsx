@@ -7,6 +7,7 @@ import { useCustomToast } from "@/components/CustomToaster";
 import { getFoodImage } from "@/lib/foodImages";
 import DishCustomization, { type CustomizationState } from "@/components/DishCustomization";
 import FoodReviews from "@/components/FoodReviews";
+import NutritionAllergenInfo from "@/components/NutritionAllergenInfo";
 
 type MenuItem = {
   id: string;
@@ -207,6 +208,11 @@ const FoodItemModal = ({ item, imgSrc, open, onOpenChange, allItems = [] }: Food
               </div>
             </motion.div>
           </AnimatePresence>
+
+          {/* Allergens & Nutrition */}
+          <div className="border-t border-border/30 pt-4">
+            <NutritionAllergenInfo itemName={item.name} servingMultiplier={serving.multiplier} />
+          </div>
 
           {/* Customize your dish */}
           <div className="border-t border-border/30 pt-4">
