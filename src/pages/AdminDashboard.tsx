@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LogOut, UtensilsCrossed, ShoppingBag, ChefHat, BarChart3,
-  Menu, X, Home, Bell, Settings,
+  Menu, X, Home, Bell, Settings, Monitor,
 } from "lucide-react";
 import AdminMenuManager from "@/components/admin/AdminMenuManager";
 import AdminOrderManager from "@/components/admin/AdminOrderManager";
@@ -258,6 +258,14 @@ const AdminDashboard = () => {
                   )}
                 </AnimatePresence>
               </button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => navigate("/kitchen")}
+                className="text-muted-foreground hover:text-foreground text-xs"
+              >
+                <Monitor className="w-4 h-4 mr-1" /> Kitchen
+              </Button>
               <Button
                 variant="ghost"
                 size="sm"
