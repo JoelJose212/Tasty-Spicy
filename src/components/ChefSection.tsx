@@ -1,36 +1,36 @@
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import chef1 from "@/assets/chef-1.jpg";
 import chef2 from "@/assets/chef-2.jpg";
 import chef3 from "@/assets/chef-3.jpg";
 
-const chefs = [
-  {
-    name: "Chef Arjun Sharma",
-    role: "Head Chef & Founder",
-    specialty: "North Indian & Mughlai Cuisine",
-    experience: "18 years",
-    image: chef1,
-  },
-  {
-    name: "Chef Priya Nair",
-    role: "Executive Chef",
-    specialty: "South Indian & Coastal Delicacies",
-    experience: "14 years",
-    image: chef2,
-  },
-  {
-    name: "Chef Rohan Patel",
-    role: "Pastry & Dessert Chef",
-    specialty: "Indian Fusion Desserts",
-    experience: "10 years",
-    image: chef3,
-  },
-];
+// Fallback images for seeded chefs
+const fallbackImages: Record<string, string> = {
+  "Chef Arjun Sharma": chef1,
+  "Chef Priya Nair": chef2,
+  "Chef Rohan Patel": chef3,
+};
+
+type Chef = {
+  id: string; name: string; role: string; specialty: string | null;
+  experience: string | null; image_url: string | null; is_active: boolean;
+};
 
 const ChefSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [chefs, setChefs] = useState<Chef[]>([]);
+
+  useEffect(() => {
+    const fetch = async () => {
+      const { data } = await supabase.from("chefs").select("*").eq("is_active", true).order("sort_order");
+      setChefs((data as unknown as Chef[]) || []);
+    };
+    fetch();
+  }, []);
+
+  if (chefs.length === 0) return null;
 
   return (
     <section ref={ref} className="py-24 px-4 bg-background">
@@ -51,29 +51,28 @@ const ChefSection = () => {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {chefs.map((chef, i) => (
-            <motion.div
-              key={chef.name}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.2 + i * 0.15 }}
-              className="group text-center"
-            >
-              <div className="relative mb-6 overflow-hidden rounded-lg shadow-warm">
-                <img
-                  src={chef.image}
-                  alt={chef.name}
-                  className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-warm-brown/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-6">
-                  <span className="text-cream font-body text-sm">{chef.experience} of experience</span>
+          {chefs.map((chef, i) => {
+            const imgSrc = chef.image_url || fallbackImages[chef.name] || chef1;
+            return (
+              <motion.div
+                key={chef.id}
+                initial={{ opacity: 0, y: 40 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.7, delay: 0.2 + i * 0.15 }}
+                className="group text-center"
+              >
+                <div className="relative mb-6 overflow-hidden rounded-lg shadow-warm">
+                  <img src={imgSrc} alt={chef.name} className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-warm-brown/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-6">
+                    <span className="text-cream font-body text-sm">{chef.experience} of experience</span>
+                  </div>
                 </div>
-              </div>
-              <h3 className="font-display text-xl font-semibold text-foreground mb-1">{chef.name}</h3>
-              <p className="text-saffron font-body text-sm font-medium mb-2">{chef.role}</p>
-              <p className="text-muted-foreground font-body text-sm">{chef.specialty}</p>
-            </motion.div>
-          ))}
+                <h3 className="font-display text-xl font-semibold text-foreground mb-1">{chef.name}</h3>
+                <p className="text-saffron font-body text-sm font-medium mb-2">{chef.role}</p>
+                <p className="text-muted-foreground font-body text-sm">{chef.specialty}</p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
