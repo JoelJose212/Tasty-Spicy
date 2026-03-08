@@ -13,10 +13,11 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { label: "Home", href: "#" },
-    { label: "About", href: "#about" },
-    { label: "Today's Special", href: "#todays-special" },
-    { label: "Our Chefs", href: "#chefs" },
+    { label: "Home", href: "/" },
+    { label: "Menu", href: "/menu" },
+    { label: "About", href: "/#about" },
+    { label: "Today's Special", href: "/#todays-special" },
+    { label: "Our Chefs", href: "/#chefs" },
   ];
 
   return (
