@@ -190,7 +190,7 @@ const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
             disabled={isSubmitting}
             className="w-full bg-saffron text-warm-brown hover:bg-gold font-display font-semibold text-lg py-6 shadow-gold transition-all duration-300"
           >
-            {isSubmitting ? "Placing Order..." : `Place Order · ₹${totalPrice}`}
+            {isSubmitting ? "Placing Order..." : `Place Order · ₹${discountedTotal}`}
           </Button>
         </form>
       </Form>
