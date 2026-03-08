@@ -6,7 +6,7 @@ import { z } from "zod";
 import { User, Mail, Phone, MessageSquare } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { supabase } from "@/integrations/supabase/client";
-import { toast } from "@/hooks/use-toast";
+import { useCustomToast } from "@/components/CustomToaster";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
