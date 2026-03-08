@@ -3,12 +3,55 @@ import { useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import menuHero from "@/assets/menu-hero.jpg";
-import { Flame, Leaf, Star } from "lucide-react";
+import { Flame, Star } from "lucide-react";
+
+// Starters
+import paneerTikka from "@/assets/food/paneer-tikka.jpg";
+import chickenMalaiKebab from "@/assets/food/chicken-malai-kebab.jpg";
+import samosa from "@/assets/food/samosa.jpg";
+import fishAmritsari from "@/assets/food/fish-amritsari.jpg";
+import haraBharaKebab from "@/assets/food/hara-bhara-kebab.jpg";
+import muttonSeekhKebab from "@/assets/food/mutton-seekh-kebab.jpg";
+import dahiKeSholay from "@/assets/food/dahi-ke-sholay.jpg";
+import prawnKoliwada from "@/assets/food/prawn-koliwada.jpg";
+// Mains
+import butterChicken from "@/assets/food/butter-chicken.jpg";
+import dalMakhani from "@/assets/food/dal-makhani.jpg";
+import lambRoganJosh from "@/assets/food/lamb-rogan-josh.jpg";
+import palakPaneer from "@/assets/food/palak-paneer.jpg";
+import chickenBiryani from "@/assets/food/chicken-biryani.jpg";
+import paneerLababdar from "@/assets/food/paneer-lababdar.jpg";
+import fishCurryGoan from "@/assets/food/fish-curry-goan.jpg";
+import muttonKorma from "@/assets/food/mutton-korma.jpg";
+import choleBhature from "@/assets/food/chole-bhature.jpg";
+import eggCurry from "@/assets/food/egg-curry.jpg";
+// Breads
+import butterNaan from "@/assets/food/butter-naan.jpg";
+import garlicNaan from "@/assets/food/garlic-naan.jpg";
+import lachhaParatha from "@/assets/food/lachha-paratha.jpg";
+import missiRoti from "@/assets/food/missi-roti.jpg";
+import cheeseNaan from "@/assets/food/cheese-naan.jpg";
+import tandooriRoti from "@/assets/food/tandoori-roti.jpg";
+// Desserts
+import gulabJamun from "@/assets/food/gulab-jamun.jpg";
+import rasmalai from "@/assets/food/rasmalai.jpg";
+import kulfiFalooda from "@/assets/food/kulfi-falooda.jpg";
+import gajarHalwa from "@/assets/food/gajar-halwa.jpg";
+import jalebiRabri from "@/assets/food/jalebi-rabri.jpg";
+import phirni from "@/assets/food/phirni.jpg";
+// Beverages
+import masalaChai from "@/assets/food/masala-chai.jpg";
+import mangoLassi from "@/assets/food/mango-lassi.jpg";
+import sweetLassi from "@/assets/food/sweet-lassi.jpg";
+import freshLimeSoda from "@/assets/food/fresh-lime-soda.jpg";
+import thandai from "@/assets/food/thandai.jpg";
+import filterCoffee from "@/assets/food/filter-coffee.jpg";
 
 type MenuItem = {
   name: string;
   description: string;
   price: number;
+  image: string;
   isVeg?: boolean;
   isSpicy?: boolean;
   isBestseller?: boolean;
@@ -27,14 +70,14 @@ const menuData: MenuCategory[] = [
     title: "Starters",
     subtitle: "Begin your culinary journey",
     items: [
-      { name: "Paneer Tikka", description: "Cottage cheese marinated in spiced yogurt, char-grilled in tandoor", price: 299, isVeg: true, isBestseller: true },
-      { name: "Chicken Malai Kebab", description: "Creamy, melt-in-mouth chicken kebabs with cashew and cream", price: 349, isBestseller: true },
-      { name: "Samosa (2 pcs)", description: "Crispy pastry stuffed with spiced potatoes and green peas", price: 149, isVeg: true },
-      { name: "Fish Amritsari", description: "Batter-fried fish fillets with ajwain and chaat masala", price: 399, isSpicy: true },
-      { name: "Hara Bhara Kebab", description: "Spinach, peas and potato patties with mint chutney", price: 249, isVeg: true },
-      { name: "Mutton Seekh Kebab", description: "Minced lamb skewers with aromatic spices, grilled to perfection", price: 429, isSpicy: true },
-      { name: "Dahi Ke Sholay", description: "Crispy hung curd rolls with spiced filling and tangy dip", price: 229, isVeg: true },
-      { name: "Prawn Koliwada", description: "Mumbai-style spiced prawns, deep fried with semolina crust", price: 449 },
+      { name: "Paneer Tikka", description: "Cottage cheese marinated in spiced yogurt, char-grilled in tandoor", price: 299, image: paneerTikka, isVeg: true, isBestseller: true },
+      { name: "Chicken Malai Kebab", description: "Creamy, melt-in-mouth chicken kebabs with cashew and cream", price: 349, image: chickenMalaiKebab, isBestseller: true },
+      { name: "Samosa (2 pcs)", description: "Crispy pastry stuffed with spiced potatoes and green peas", price: 149, image: samosa, isVeg: true },
+      { name: "Fish Amritsari", description: "Batter-fried fish fillets with ajwain and chaat masala", price: 399, image: fishAmritsari, isSpicy: true },
+      { name: "Hara Bhara Kebab", description: "Spinach, peas and potato patties with mint chutney", price: 249, image: haraBharaKebab, isVeg: true },
+      { name: "Mutton Seekh Kebab", description: "Minced lamb skewers with aromatic spices, grilled to perfection", price: 429, image: muttonSeekhKebab, isSpicy: true },
+      { name: "Dahi Ke Sholay", description: "Crispy hung curd rolls with spiced filling and tangy dip", price: 229, image: dahiKeSholay, isVeg: true },
+      { name: "Prawn Koliwada", description: "Mumbai-style spiced prawns, deep fried with semolina crust", price: 449, image: prawnKoliwada },
     ],
   },
   {
@@ -42,16 +85,16 @@ const menuData: MenuCategory[] = [
     title: "Main Course",
     subtitle: "The heart of Indian cuisine",
     items: [
-      { name: "Butter Chicken", description: "Tender chicken in rich tomato-butter gravy with kasuri methi", price: 449, isBestseller: true },
-      { name: "Dal Makhani", description: "Black lentils slow-cooked overnight with cream and butter", price: 299, isVeg: true, isBestseller: true },
-      { name: "Lamb Rogan Josh", description: "Kashmiri-style lamb curry with whole spices and saffron", price: 549, isSpicy: true },
-      { name: "Palak Paneer", description: "Cottage cheese cubes in a velvety spinach gravy", price: 329, isVeg: true },
-      { name: "Chicken Biryani", description: "Fragrant basmati rice layered with spiced chicken and saffron", price: 399, isBestseller: true },
-      { name: "Paneer Lababdar", description: "Paneer in a luscious tomato-cashew cream sauce", price: 349, isVeg: true },
-      { name: "Fish Curry (Goan)", description: "Tangy coconut fish curry with kokum and Goan spices", price: 479, isSpicy: true },
-      { name: "Mutton Korma", description: "Slow-braised lamb in rich cashew and yogurt gravy", price: 579 },
-      { name: "Chole Bhature", description: "Spiced chickpea curry with fluffy deep-fried bread", price: 279, isVeg: true },
-      { name: "Egg Curry", description: "Boiled eggs in a classic onion-tomato masala gravy", price: 249 },
+      { name: "Butter Chicken", description: "Tender chicken in rich tomato-butter gravy with kasuri methi", price: 449, image: butterChicken, isBestseller: true },
+      { name: "Dal Makhani", description: "Black lentils slow-cooked overnight with cream and butter", price: 299, image: dalMakhani, isVeg: true, isBestseller: true },
+      { name: "Lamb Rogan Josh", description: "Kashmiri-style lamb curry with whole spices and saffron", price: 549, image: lambRoganJosh, isSpicy: true },
+      { name: "Palak Paneer", description: "Cottage cheese cubes in a velvety spinach gravy", price: 329, image: palakPaneer, isVeg: true },
+      { name: "Chicken Biryani", description: "Fragrant basmati rice layered with spiced chicken and saffron", price: 399, image: chickenBiryani, isBestseller: true },
+      { name: "Paneer Lababdar", description: "Paneer in a luscious tomato-cashew cream sauce", price: 349, image: paneerLababdar, isVeg: true },
+      { name: "Fish Curry (Goan)", description: "Tangy coconut fish curry with kokum and Goan spices", price: 479, image: fishCurryGoan, isSpicy: true },
+      { name: "Mutton Korma", description: "Slow-braised lamb in rich cashew and yogurt gravy", price: 579, image: muttonKorma },
+      { name: "Chole Bhature", description: "Spiced chickpea curry with fluffy deep-fried bread", price: 279, image: choleBhature, isVeg: true },
+      { name: "Egg Curry", description: "Boiled eggs in a classic onion-tomato masala gravy", price: 249, image: eggCurry },
     ],
   },
   {
@@ -59,12 +102,12 @@ const menuData: MenuCategory[] = [
     title: "Breads",
     subtitle: "Freshly baked from our tandoor",
     items: [
-      { name: "Butter Naan", description: "Soft leavened bread brushed with butter from clay oven", price: 69, isVeg: true },
-      { name: "Garlic Naan", description: "Naan topped with roasted garlic and coriander", price: 89, isVeg: true, isBestseller: true },
-      { name: "Lachha Paratha", description: "Layered whole wheat bread, flaky and buttery", price: 79, isVeg: true },
-      { name: "Missi Roti", description: "Gram flour bread with onions and spices", price: 69, isVeg: true },
-      { name: "Cheese Naan", description: "Stuffed with melted mozzarella and cheddar", price: 119, isVeg: true },
-      { name: "Tandoori Roti", description: "Whole wheat bread baked in tandoor, healthy and light", price: 49, isVeg: true },
+      { name: "Butter Naan", description: "Soft leavened bread brushed with butter from clay oven", price: 69, image: butterNaan, isVeg: true },
+      { name: "Garlic Naan", description: "Naan topped with roasted garlic and coriander", price: 89, image: garlicNaan, isVeg: true, isBestseller: true },
+      { name: "Lachha Paratha", description: "Layered whole wheat bread, flaky and buttery", price: 79, image: lachhaParatha, isVeg: true },
+      { name: "Missi Roti", description: "Gram flour bread with onions and spices", price: 69, image: missiRoti, isVeg: true },
+      { name: "Cheese Naan", description: "Stuffed with melted mozzarella and cheddar", price: 119, image: cheeseNaan, isVeg: true },
+      { name: "Tandoori Roti", description: "Whole wheat bread baked in tandoor, healthy and light", price: 49, image: tandooriRoti, isVeg: true },
     ],
   },
   {
@@ -72,12 +115,12 @@ const menuData: MenuCategory[] = [
     title: "Desserts",
     subtitle: "A sweet ending to your feast",
     items: [
-      { name: "Gulab Jamun (2 pcs)", description: "Golden fried milk dumplings soaked in rose-cardamom syrup", price: 149, isVeg: true, isBestseller: true },
-      { name: "Rasmalai", description: "Soft cottage cheese patties in saffron-pistachio milk", price: 179, isVeg: true },
-      { name: "Kulfi Falooda", description: "Traditional Indian ice cream with vermicelli and rose syrup", price: 199, isVeg: true },
-      { name: "Gajar Ka Halwa", description: "Warm carrot pudding slow-cooked with milk, ghee and nuts", price: 169, isVeg: true },
-      { name: "Jalebi with Rabri", description: "Crispy saffron spirals served with thickened sweetened milk", price: 189, isVeg: true },
-      { name: "Phirni", description: "Chilled rice pudding set in earthen pots, topped with almonds", price: 149, isVeg: true },
+      { name: "Gulab Jamun (2 pcs)", description: "Golden fried milk dumplings soaked in rose-cardamom syrup", price: 149, image: gulabJamun, isVeg: true, isBestseller: true },
+      { name: "Rasmalai", description: "Soft cottage cheese patties in saffron-pistachio milk", price: 179, image: rasmalai, isVeg: true },
+      { name: "Kulfi Falooda", description: "Traditional Indian ice cream with vermicelli and rose syrup", price: 199, image: kulfiFalooda, isVeg: true },
+      { name: "Gajar Ka Halwa", description: "Warm carrot pudding slow-cooked with milk, ghee and nuts", price: 169, image: gajarHalwa, isVeg: true },
+      { name: "Jalebi with Rabri", description: "Crispy saffron spirals served with thickened sweetened milk", price: 189, image: jalebiRabri, isVeg: true },
+      { name: "Phirni", description: "Chilled rice pudding set in earthen pots, topped with almonds", price: 149, image: phirni, isVeg: true },
     ],
   },
   {
@@ -85,12 +128,12 @@ const menuData: MenuCategory[] = [
     title: "Beverages",
     subtitle: "Refresh and rejuvenate",
     items: [
-      { name: "Masala Chai", description: "Aromatic Indian tea brewed with ginger and cardamom", price: 79, isVeg: true },
-      { name: "Mango Lassi", description: "Creamy yogurt smoothie with Alphonso mango pulp", price: 149, isVeg: true, isBestseller: true },
-      { name: "Sweet Lassi", description: "Classic churned yogurt drink, chilled and refreshing", price: 119, isVeg: true },
-      { name: "Fresh Lime Soda", description: "Sparkling or still, with mint and a hint of cumin", price: 99, isVeg: true },
-      { name: "Thandai", description: "Chilled spiced milk with almonds, saffron and rose petals", price: 169, isVeg: true },
-      { name: "Filter Coffee", description: "South Indian style strong coffee with frothy milk", price: 99, isVeg: true },
+      { name: "Masala Chai", description: "Aromatic Indian tea brewed with ginger and cardamom", price: 79, image: masalaChai, isVeg: true },
+      { name: "Mango Lassi", description: "Creamy yogurt smoothie with Alphonso mango pulp", price: 149, image: mangoLassi, isVeg: true, isBestseller: true },
+      { name: "Sweet Lassi", description: "Classic churned yogurt drink, chilled and refreshing", price: 119, image: sweetLassi, isVeg: true },
+      { name: "Fresh Lime Soda", description: "Sparkling or still, with mint and a hint of cumin", price: 99, image: freshLimeSoda, isVeg: true },
+      { name: "Thandai", description: "Chilled spiced milk with almonds, saffron and rose petals", price: 169, image: thandai, isVeg: true },
+      { name: "Filter Coffee", description: "South Indian style strong coffee with frothy milk", price: 99, image: filterCoffee, isVeg: true },
     ],
   },
 ];
@@ -101,7 +144,7 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
 
   return (
     <section ref={ref} id={category.id} className={`py-20 px-4 ${index % 2 === 0 ? "bg-background" : "bg-secondary"}`}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -115,42 +158,59 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
           <div className="w-16 h-0.5 bg-saffron mx-auto mt-4" />
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {category.items.map((item, i) => (
             <motion.div
               key={item.name}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.1 + i * 0.05 }}
-              className="group flex justify-between items-start gap-4 pb-6 border-b border-border/50"
+              className="group flex gap-4 p-4 rounded-lg bg-card hover:shadow-warm transition-all duration-300 border border-border/30"
             >
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                  <h3 className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                    {item.name}
-                  </h3>
-                  {item.isVeg && (
-                    <span className="w-5 h-5 rounded-sm border-2 border-green-600 flex items-center justify-center flex-shrink-0">
-                      <span className="w-2 h-2 rounded-full bg-green-600" />
-                    </span>
-                  )}
-                  {!item.isVeg && (
-                    <span className="w-5 h-5 rounded-sm border-2 border-spice-red flex items-center justify-center flex-shrink-0">
-                      <span className="w-2 h-2 rounded-full bg-spice-red" />
-                    </span>
-                  )}
-                  {item.isSpicy && <Flame className="w-4 h-4 text-spice-red flex-shrink-0" />}
-                  {item.isBestseller && (
-                    <span className="flex items-center gap-1 text-xs font-semibold text-saffron bg-saffron/10 px-2 py-0.5 rounded-full">
-                      <Star className="w-3 h-3 fill-saffron" /> Bestseller
-                    </span>
-                  )}
-                </div>
-                <p className="text-muted-foreground font-body text-sm leading-relaxed">{item.description}</p>
+              {/* Food image */}
+              <div className="w-24 h-24 md:w-28 md:h-28 flex-shrink-0 rounded-lg overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  loading="lazy"
+                />
               </div>
-              <span className="font-display text-lg font-bold text-saffron whitespace-nowrap pt-0.5">
-                ₹{item.price}
-              </span>
+
+              {/* Details */}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap mb-1">
+                      <h3 className="font-display text-base md:text-lg font-semibold text-foreground group-hover:text-primary transition-colors truncate">
+                        {item.name}
+                      </h3>
+                      {item.isVeg && (
+                        <span className="w-4 h-4 rounded-sm border-2 border-green-600 flex items-center justify-center flex-shrink-0">
+                          <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
+                        </span>
+                      )}
+                      {!item.isVeg && (
+                        <span className="w-4 h-4 rounded-sm border-2 border-spice-red flex items-center justify-center flex-shrink-0">
+                          <span className="w-1.5 h-1.5 rounded-full bg-spice-red" />
+                        </span>
+                      )}
+                      {item.isSpicy && <Flame className="w-3.5 h-3.5 text-spice-red flex-shrink-0" />}
+                    </div>
+                    {item.isBestseller && (
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-saffron bg-saffron/10 px-2 py-0.5 rounded-full mb-1.5">
+                        <Star className="w-3 h-3 fill-saffron" /> Bestseller
+                      </span>
+                    )}
+                    <p className="text-muted-foreground font-body text-xs md:text-sm leading-relaxed line-clamp-2">
+                      {item.description}
+                    </p>
+                  </div>
+                  <span className="font-display text-lg font-bold text-saffron whitespace-nowrap">
+                    ₹{item.price}
+                  </span>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>
@@ -198,7 +258,7 @@ const MenuPage = () => {
 
       {/* Sticky category nav */}
       <div className="sticky top-[60px] z-40 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
-        <div className="max-w-5xl mx-auto px-4 flex items-center gap-1 overflow-x-auto py-3 scrollbar-hide">
+        <div className="max-w-6xl mx-auto px-4 flex items-center gap-1 overflow-x-auto py-3 scrollbar-hide">
           {menuData.map((cat) => (
             <a
               key={cat.id}
@@ -217,7 +277,7 @@ const MenuPage = () => {
       </div>
 
       {/* Legend */}
-      <div className="max-w-5xl mx-auto px-4 py-6 flex flex-wrap items-center gap-6 text-sm font-body text-muted-foreground">
+      <div className="max-w-6xl mx-auto px-4 py-6 flex flex-wrap items-center gap-6 text-sm font-body text-muted-foreground">
         <div className="flex items-center gap-2">
           <span className="w-4 h-4 rounded-sm border-2 border-green-600 flex items-center justify-center">
             <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
