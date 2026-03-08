@@ -1,11 +1,28 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import specialImage from "@/assets/todays-special.jpg";
-import { Flame } from "lucide-react";
+import { Flame, ShoppingBag, ArrowRight } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
+import { Link } from "react-router-dom";
+import { toast } from "@/hooks/use-toast";
 
 const TodaysSpecial = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { addItem } = useCart();
+
+  const handleAddToCart = () => {
+    addItem({
+      name: "Royal Butter Chicken",
+      price: 549,
+      image: specialImage,
+      isVeg: false,
+    });
+    toast({
+      title: "Added to cart! 🛒",
+      description: "Royal Butter Chicken has been added to your cart.",
+    });
+  };
 
   return (
     <section id="todays-special" ref={ref} className="py-24 px-4 bg-secondary">
@@ -27,14 +44,26 @@ const TodaysSpecial = () => {
             initial={{ opacity: 0, x: -40 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
+            className="relative group"
           >
             <div className="overflow-hidden rounded-lg shadow-warm">
               <img
                 src={specialImage}
-                alt="Today's special - Butter Chicken with Naan"
-                className="w-full h-[400px] object-cover hover:scale-105 transition-transform duration-700"
+                alt="Today's special - Royal Butter Chicken"
+                className="w-full h-[400px] object-cover group-hover:scale-105 transition-transform duration-700"
               />
+              {/* Hover overlay with quick add */}
+              <div className="absolute inset-0 bg-warm-brown/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center rounded-lg">
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={handleAddToCart}
+                  className="flex items-center gap-2 px-6 py-3 bg-saffron text-warm-brown font-display font-semibold rounded-full shadow-gold"
+                >
+                  <ShoppingBag className="w-5 h-5" />
+                  Quick Add to Cart
+                </motion.button>
+              </div>
             </div>
             <div className="absolute -top-4 -right-4 bg-spice-red text-spice-red-foreground px-4 py-2 rounded-sm font-display font-semibold flex items-center gap-2 shadow-lg">
               <Flame className="w-4 h-4" />
@@ -58,20 +87,48 @@ const TodaysSpecial = () => {
             </p>
             <div className="flex flex-wrap gap-3 mb-8">
               {["Creamy", "Mild Spice", "Gluten-Free Option", "Signature Dish"].map((tag) => (
-                <span
+                <motion.span
                   key={tag}
-                  className="px-4 py-1.5 bg-saffron/10 text-saffron font-body text-sm rounded-full border border-saffron/20"
+                  whileHover={{ scale: 1.08, y: -2 }}
+                  className="px-4 py-1.5 bg-saffron/10 text-saffron font-body text-sm rounded-full border border-saffron/20 cursor-default"
                 >
                   {tag}
-                </span>
+                </motion.span>
               ))}
             </div>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-6 mb-8">
               <span className="font-display text-4xl font-bold text-saffron">₹549</span>
               <span className="text-muted-foreground font-body text-sm line-through">₹699</span>
-              <span className="bg-spice-red text-spice-red-foreground text-xs font-semibold px-3 py-1 rounded-sm">
+              <motion.span
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="bg-spice-red text-spice-red-foreground text-xs font-semibold px-3 py-1 rounded-sm"
+              >
                 22% OFF
-              </span>
+              </motion.span>
+            </div>
+
+            {/* Action buttons */}
+            <div className="flex flex-wrap gap-3">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={handleAddToCart}
+                className="flex items-center gap-2 px-6 py-3 bg-saffron text-warm-brown font-display font-semibold rounded-full shadow-gold hover:bg-gold transition-colors"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                Add to Cart
+              </motion.button>
+              <Link to="/menu">
+                <motion.button
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-2 px-6 py-3 border-2 border-primary/30 text-foreground font-display font-semibold rounded-full hover:bg-primary/5 transition-colors"
+                >
+                  View Full Menu
+                  <ArrowRight className="w-4 h-4" />
+                </motion.button>
+              </Link>
             </div>
           </motion.div>
         </div>
