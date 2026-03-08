@@ -6,7 +6,7 @@ import { z } from "zod";
 import { User, Mail, Phone, MessageSquare } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { supabase } from "@/integrations/supabase/client";
-import { toast } from "@/hooks/use-toast";
+import { useCustomToast } from "@/components/CustomToaster";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +37,7 @@ interface CheckoutFormProps {
 const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
   const { items, totalPrice, clearCart } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const customToast = useCustomToast();
 
   const form = useForm<CheckoutForm>({
     resolver: zodResolver(checkoutSchema),
@@ -68,16 +69,17 @@ const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
 
       clearCart();
       onSuccess(result.orderId);
-      toast({
+      customToast.show({
         title: "Order Confirmed! 🎉",
-        description: result.message,
+        message: result.message,
+        variant: "success",
       });
     } catch (err) {
       console.error("Order error:", err);
-      toast({
+      customToast.show({
         title: "Order Failed",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive",
+        message: "Something went wrong. Please try again.",
+        variant: "error",
       });
     } finally {
       setIsSubmitting(false);
