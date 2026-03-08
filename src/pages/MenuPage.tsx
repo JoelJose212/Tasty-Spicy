@@ -3,7 +3,8 @@ import { useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import menuHero from "@/assets/menu-hero.jpg";
-import { Flame, Star } from "lucide-react";
+import { Flame, Star, Plus, Minus, ShoppingBag } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
 
 // Starters
 import paneerTikka from "@/assets/food/paneer-tikka.jpg";
