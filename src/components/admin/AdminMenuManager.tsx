@@ -9,6 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -172,6 +173,7 @@ const AdminMenuManager = () => {
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>{editingCat ? "Edit Category" : "New Category"}</DialogTitle>
+                <DialogDescription>{editingCat ? "Update category details." : "Create a new menu category."}</DialogDescription>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
@@ -236,6 +238,7 @@ const AdminMenuManager = () => {
             <DialogContent className="max-h-[85vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>{editingItem ? "Edit Item" : "New Menu Item"}</DialogTitle>
+                <DialogDescription>{editingItem ? "Update menu item details." : "Add a new dish to the menu."}</DialogDescription>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
