@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Plus, Minus, ShoppingBag, Trash2, CheckCircle2, UtensilsCrossed, PackageCheck } from "lucide-react";
+import { X, Plus, Minus, ShoppingBag, Trash2, CheckCircle2, UtensilsCrossed, PackageCheck, Clock } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import CheckoutFormComponent from "@/components/CheckoutForm";
 
