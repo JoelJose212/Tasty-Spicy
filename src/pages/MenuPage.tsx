@@ -31,7 +31,7 @@ type MenuCategory = {
   items: MenuItem[];
 };
 
-const CategorySection = ({ category, index }: { category: MenuCategory; index: number }) => {
+const CategorySection = ({ category, index, allMenuItems }: { category: MenuCategory; index: number; allMenuItems: MenuItem[] }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const { items, addItem, updateQuantity } = useCart();
