@@ -18,6 +18,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Plus, Pencil, Trash2, Flame, Leaf, Star, Search } from "lucide-react";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 type Category = { id: string; name: string; subtitle: string | null; sort_order: number };
 type MenuItem = {
