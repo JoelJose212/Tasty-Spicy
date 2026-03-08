@@ -6,13 +6,15 @@ import { Clock, MapPin, Phone, UtensilsCrossed, CalendarDays, ChevronDown } from
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Subtle restaurant image layer */}
+      {/* Rich layered background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-warm-brown/80 via-[hsl(165_30%_8%/0.6)] to-[hsl(160_40%_6%/0.7)]" />
+      {/* Restaurant image layer on top of gradient */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-40"
+        className="absolute inset-0 bg-cover bg-center opacity-60"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
-      {/* Rich layered background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-warm-brown via-[hsl(165_30%_8%)] to-[hsl(160_40%_6%)]" />
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 bg-warm-brown/40" />
       
       {/* Radial glow accents */}
       <div className="absolute inset-0">
