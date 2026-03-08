@@ -60,8 +60,16 @@ const CheckoutFormComponent = ({ onSuccess, onBack }: CheckoutFormProps) => {
         options: { shouldCreateUser: true },
       });
       if (error) throw error;
-      customToast.show({ title: "OTP Sent! 📧", message: `Check your inbox at ${result.data}`, variant: "success" });
-      setStep("otp");
+
+      // Check if auto-confirm signed us in directly (skips OTP step)
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        customToast.show({ title: "Verified! ✅", message: "Email confirmed", variant: "success" });
+        setStep("details");
+      } else {
+        customToast.show({ title: "OTP Sent! 📧", message: `Check your inbox at ${result.data}`, variant: "success" });
+        setStep("otp");
+      }
     } catch (err: any) {
       setEmailError(err.message || "Failed to send OTP");
     } finally {
