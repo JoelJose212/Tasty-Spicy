@@ -124,7 +124,7 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
                         <Plus className="w-3.5 h-3.5" /> ADD
                       </motion.button>
                     ) : (
-                      <div className="flex items-center gap-1 bg-saffron rounded-full">
+                      <div className="flex items-center gap-1 bg-saffron rounded-full" onClick={(e) => e.stopPropagation()}>
                         <button onClick={() => updateQuantity(item.name, qty - 1)} className="w-8 h-8 flex items-center justify-center rounded-full text-warm-brown hover:bg-gold/50 transition-colors">
                           <Minus className="w-3.5 h-3.5" />
                         </button>
