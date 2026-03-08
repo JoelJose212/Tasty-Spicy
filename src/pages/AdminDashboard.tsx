@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,30 @@ const AdminDashboard = () => {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("orders");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [unreadOrders, setUnreadOrders] = useState(0);
+
+  // Subscribe to new orders for bell notification
+  useEffect(() => {
+    const channel = supabase
+      .channel("admin-bell-notifications")
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "orders" },
+        () => {
+          if (activeTab !== "orders") {
+            setUnreadOrders((prev) => prev + 1);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => { supabase.removeChannel(channel); };
+  }, [activeTab]);
+
+  const goToOrders = useCallback(() => {
+    setActiveTab("orders");
+    setUnreadOrders(0);
+  }, []);
 
   useEffect(() => {
     if (!authLoading && !user) navigate("/login");
@@ -78,7 +103,7 @@ const AdminDashboard = () => {
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => { setActiveTab(item.id); if (item.id === "orders") setUnreadOrders(0); }}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-200 group relative overflow-hidden ${
                   isActive
                     ? "bg-saffron/10 text-foreground shadow-sm"
@@ -214,6 +239,25 @@ const AdminDashboard = () => {
               </div>
             </div>
             <div className="flex items-center gap-2">
+              {/* Notification Bell */}
+              <button
+                onClick={goToOrders}
+                className="relative p-2 rounded-lg hover:bg-muted transition-colors"
+              >
+                <Bell className={`w-5 h-5 ${unreadOrders > 0 ? "text-saffron" : "text-muted-foreground"}`} />
+                <AnimatePresence>
+                  {unreadOrders > 0 && (
+                    <motion.span
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      exit={{ scale: 0 }}
+                      className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold font-body px-1"
+                    >
+                      {unreadOrders > 99 ? "99+" : unreadOrders}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </button>
               <Button
                 variant="ghost"
                 size="sm"
