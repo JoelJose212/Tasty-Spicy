@@ -261,6 +261,14 @@ const AdminDashboard = () => {
               <Button
                 variant="ghost"
                 size="sm"
+                onClick={() => navigate("/kitchen")}
+                className="text-muted-foreground hover:text-foreground text-xs"
+              >
+                <Monitor className="w-4 h-4 mr-1" /> Kitchen
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={() => navigate("/")}
                 className="text-muted-foreground hover:text-foreground text-xs"
               >
