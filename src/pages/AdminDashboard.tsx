@@ -33,6 +33,30 @@ const AdminDashboard = () => {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("orders");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [unreadOrders, setUnreadOrders] = useState(0);
+
+  // Subscribe to new orders for bell notification
+  useEffect(() => {
+    const channel = supabase
+      .channel("admin-bell-notifications")
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "orders" },
+        () => {
+          if (activeTab !== "orders") {
+            setUnreadOrders((prev) => prev + 1);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => { supabase.removeChannel(channel); };
+  }, [activeTab]);
+
+  const goToOrders = useCallback(() => {
+    setActiveTab("orders");
+    setUnreadOrders(0);
+  }, []);
 
   useEffect(() => {
     if (!authLoading && !user) navigate("/login");
