@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Plus, Minus, ShoppingBag, Trash2, CheckCircle2, UtensilsCrossed, PackageCheck, Clock } from "lucide-react";
+import { X, Plus, Minus, ShoppingBag, Trash2, CheckCircle2, UtensilsCrossed, PackageCheck, Clock, MapPin } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import CheckoutFormComponent from "@/components/CheckoutForm";
 
 const CartDrawer = () => {
+  const navigate = useNavigate();
   const { items, isCartOpen, setIsCartOpen, updateQuantity, removeItem, clearCart, totalItems, totalPrice, discountedTotal, orderType, setOrderType } = useCart();
   const [view, setView] = useState<"cart" | "checkout" | "success">("cart");
   const [orderId, setOrderId] = useState("");
@@ -73,8 +75,14 @@ const CartDrawer = () => {
                     You'll receive a confirmation email shortly. Thank you for ordering from Spice Garden!
                   </p>
                   <button
+                    onClick={() => { handleClose(); navigate(`/track?id=${orderId}`); }}
+                    className="bg-saffron text-warm-brown hover:bg-gold font-display font-semibold px-8 py-3 rounded-lg shadow-gold transition-all duration-300 flex items-center gap-2 mx-auto"
+                  >
+                    <MapPin className="w-4 h-4" /> Track Your Order
+                  </button>
+                  <button
                     onClick={handleClose}
-                    className="bg-saffron text-warm-brown hover:bg-gold font-display font-semibold px-8 py-3 rounded-lg shadow-gold transition-all duration-300"
+                    className="text-muted-foreground hover:text-foreground font-body text-sm mt-4 transition-colors"
                   >
                     Continue Browsing
                   </button>

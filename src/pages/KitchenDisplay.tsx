@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Clock, ChefHat, CheckCircle2, Flame, Package,
   RefreshCw, Volume2, VolumeX, Maximize, Timer,
-  UtensilsCrossed, PackageCheck,
+  UtensilsCrossed, PackageCheck, ArrowLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -33,6 +34,7 @@ const getElapsedMinutes = (createdAt: string) => {
 };
 
 const KitchenDisplay = () => {
+  const navigate = useNavigate();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -170,6 +172,14 @@ const KitchenDisplay = () => {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate("/admin")}
+              className="text-white/60 hover:text-white hover:bg-white/10"
+            >
+              <ArrowLeft className="w-4 h-4 mr-1" /> Admin
+            </Button>
             <Button
               variant="ghost"
               size="sm"
