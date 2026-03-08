@@ -160,6 +160,7 @@ const MenuPage = () => {
   const [dietFilter, setDietFilter] = useState<"all" | "veg" | "nonveg">("all");
   const [menuData, setMenuData] = useState<MenuCategory[]>([]);
   const [loading, setLoading] = useState(true);
+  const [orderingMode, setOrderingMode] = useState<"choose" | "guided" | "browse">("choose");
 
   useEffect(() => {
     const fetchMenu = async () => {
