@@ -48,12 +48,47 @@ const reviewPool: Record<string, Review[]> = {
   ],
 };
 
-// Generic reviews for items without specific reviews
-const genericReviews: Review[] = [
-  { name: "Arun M.", rating: 5, comment: "Absolutely loved it! Fresh ingredients and authentic taste.", date: "2 days ago", helpful: 14 },
-  { name: "Divya R.", rating: 4, comment: "Very tasty and well-presented. Would definitely order again.", date: "5 days ago", helpful: 9 },
-  { name: "Sanjay K.", rating: 4, comment: "Good portion size and great flavor profile.", date: "1 week ago", helpful: 6 },
+// Large pool of unique reviewer names for dishes without specific reviews
+const namePool = [
+  "Arun M.", "Divya R.", "Sanjay K.", "Nisha P.", "Mohit V.", "Ritika S.",
+  "Gaurav T.", "Swati B.", "Harsh J.", "Pallavi D.", "Kunal G.", "Isha N.",
+  "Varun C.", "Megha L.", "Tushar W.", "Anjali H.", "Rajesh F.", "Simran A.",
+  "Nikhil E.", "Bhavna O.", "Manish Q.", "Tanvi U.", "Akash I.", "Shreya Y.",
 ];
+
+const commentPool = [
+  { comment: "Absolutely loved it! Fresh ingredients and authentic taste.", rating: 5, helpful: 14 },
+  { comment: "Very tasty and well-presented. Would definitely order again.", rating: 4, helpful: 9 },
+  { comment: "Good portion size and great flavor profile.", rating: 4, helpful: 6 },
+  { comment: "Really enjoyed this dish. Perfect balance of spices!", rating: 5, helpful: 18 },
+  { comment: "Delicious! One of the best I've had in a long time.", rating: 5, helpful: 21 },
+  { comment: "Nicely prepared, will recommend to friends.", rating: 4, helpful: 11 },
+  { comment: "Outstanding flavors. Felt like a home-cooked meal.", rating: 5, helpful: 16 },
+  { comment: "Solid dish, generous serving. Very satisfying.", rating: 4, helpful: 8 },
+];
+
+const datePool = ["1 day ago", "2 days ago", "3 days ago", "4 days ago", "5 days ago", "1 week ago", "2 weeks ago"];
+
+// Deterministic hash from item name to pick consistent but unique reviewers
+function hashCode(str: string): number {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash);
+}
+
+function getGenericReviews(itemName: string): Review[] {
+  const h = hashCode(itemName);
+  return [0, 1, 2].map((i) => {
+    const nameIdx = (h + i * 7) % namePool.length;
+    const commentIdx = (h + i * 3) % commentPool.length;
+    const dateIdx = (h + i * 5) % datePool.length;
+    const c = commentPool[commentIdx];
+    return { name: namePool[nameIdx], rating: c.rating, comment: c.comment, date: datePool[dateIdx], helpful: c.helpful + i * 2 };
+  });
+}
 
 function StarRating({ rating, size = "sm" }: { rating: number; size?: "sm" | "md" }) {
   const starSize = size === "sm" ? "w-3 h-3" : "w-4 h-4";
@@ -75,7 +110,7 @@ interface FoodReviewsProps {
 
 const FoodReviews = ({ itemName }: FoodReviewsProps) => {
   const reviews = useMemo(() => {
-    return reviewPool[itemName] || genericReviews;
+    return reviewPool[itemName] || getGenericReviews(itemName);
   }, [itemName]);
 
   const avgRating = useMemo(() => {
