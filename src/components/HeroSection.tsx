@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-restaurant.jpg";
 import { Clock, MapPin, Phone, UtensilsCrossed, CalendarDays, ChevronDown } from "lucide-react";
+import { MovingBorderButton } from "@/components/ui/moving-border";
 
 const HeroSection = () => {
   return (
