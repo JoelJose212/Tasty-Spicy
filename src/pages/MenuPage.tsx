@@ -5,6 +5,7 @@ import FooterSection from "@/components/FooterSection";
 import ScrollToTop from "@/components/ScrollToTop";
 import menuHero from "@/assets/menu-hero.jpg";
 import { Flame, Star, Plus, Minus, Search, X, ShoppingBag } from "lucide-react";
+import FoodItemModal from "@/components/FoodItemModal";
 import { useCart } from "@/contexts/CartContext";
 import { useCustomToast } from "@/components/CustomToaster";
 import { supabase } from "@/integrations/supabase/client";
@@ -35,6 +36,7 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const { items, addItem, updateQuantity } = useCart();
   const customToast = useCustomToast();
+  const [selectedItem, setSelectedItem] = useState<{ item: MenuItem; imgSrc: string } | null>(null);
 
   const getItemQuantity = (name: string) => {
     const cartItem = items.find((i) => i.name === name);
@@ -75,7 +77,8 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.1 + i * 0.05 }}
                 whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className={`group flex gap-4 p-4 rounded-xl bg-card hover:shadow-warm transition-all duration-300 border border-border/30 ${!item.is_available ? 'opacity-50' : ''}`}
+                onClick={() => item.is_available && setSelectedItem({ item, imgSrc })}
+                className={`group flex gap-4 p-4 rounded-xl bg-card hover:shadow-warm transition-all duration-300 border border-border/30 cursor-pointer ${!item.is_available ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
                 {imgSrc && (
                   <div className="w-28 h-28 md:w-32 md:h-32 flex-shrink-0 rounded-xl overflow-hidden relative">
@@ -115,13 +118,13 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
                       <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        onClick={() => handleAdd(item, imgSrc)}
+                        onClick={(e) => { e.stopPropagation(); handleAdd(item, imgSrc); }}
                         className="flex items-center gap-1.5 bg-saffron/10 text-saffron hover:bg-saffron hover:text-warm-brown px-4 py-1.5 rounded-full font-display text-sm font-semibold transition-all duration-300"
                       >
                         <Plus className="w-3.5 h-3.5" /> ADD
                       </motion.button>
                     ) : (
-                      <div className="flex items-center gap-1 bg-saffron rounded-full">
+                      <div className="flex items-center gap-1 bg-saffron rounded-full" onClick={(e) => e.stopPropagation()}>
                         <button onClick={() => updateQuantity(item.name, qty - 1)} className="w-8 h-8 flex items-center justify-center rounded-full text-warm-brown hover:bg-gold/50 transition-colors">
                           <Minus className="w-3.5 h-3.5" />
                         </button>
@@ -137,6 +140,13 @@ const CategorySection = ({ category, index }: { category: MenuCategory; index: n
             );
           })}
         </div>
+
+        <FoodItemModal
+          item={selectedItem?.item || null}
+          imgSrc={selectedItem?.imgSrc || ""}
+          open={!!selectedItem}
+          onOpenChange={(open) => !open && setSelectedItem(null)}
+        />
       </div>
     </section>
   );
