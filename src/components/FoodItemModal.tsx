@@ -45,7 +45,7 @@ interface FoodItemModalProps {
   allItems?: MenuItem[];
 }
 
-const FoodItemModal = ({ item, imgSrc, open, onOpenChange }: FoodItemModalProps) => {
+const FoodItemModal = ({ item, imgSrc, open, onOpenChange, allItems = [] }: FoodItemModalProps) => {
   const [selectedServing, setSelectedServing] = useState(1);
   const [quantity, setQuantity] = useState(1);
   const { addItem } = useCart();
