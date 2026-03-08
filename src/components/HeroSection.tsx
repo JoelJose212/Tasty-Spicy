@@ -6,14 +6,8 @@ import { Clock, MapPin, Phone, UtensilsCrossed, CalendarDays, ChevronDown } from
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Parallax background */}
-      <motion.div
-        className="absolute inset-0 bg-cover bg-center scale-110"
-        style={{ backgroundImage: `url(${heroImage})` }}
-        initial={{ scale: 1.2 }}
-        animate={{ scale: 1.05 }}
-        transition={{ duration: 20, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
-      />
+      {/* Solid dark background */}
+      <div className="absolute inset-0 bg-warm-brown" />
       <div className="absolute inset-0 bg-gradient-hero" />
       
       {/* Animated spice particles */}
