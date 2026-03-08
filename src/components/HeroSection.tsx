@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-restaurant.jpg";
 import { Clock, MapPin, Phone, UtensilsCrossed, CalendarDays, ChevronDown } from "lucide-react";
+import { MovingBorderButton } from "@/components/ui/moving-border";
 
 const HeroSection = () => {
   return (
@@ -112,24 +113,28 @@ const HeroSection = () => {
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14"
         >
           <Link to="/menu">
-            <motion.button
-              whileHover={{ scale: 1.05, boxShadow: "0 8px 30px -8px hsl(160 55% 38% / 0.5)" }}
-              whileTap={{ scale: 0.97 }}
-              className="flex items-center gap-2.5 px-8 py-4 bg-saffron text-warm-brown font-display font-semibold text-lg rounded-full shadow-gold transition-colors duration-300 hover:bg-gold"
+            <MovingBorderButton
+              borderRadius="2rem"
+              duration={3000}
+              containerClassName="h-14"
+              borderClassName="bg-[radial-gradient(hsl(var(--saffron))_40%,transparent_60%)]"
+              className="px-8 py-4 bg-saffron/90 text-warm-brown font-display font-semibold text-lg gap-2.5 backdrop-blur-none border-saffron/30"
             >
               <UtensilsCrossed className="w-5 h-5" />
               Order Online
-            </motion.button>
+            </MovingBorderButton>
           </Link>
           <Link to="/reservations">
-            <motion.button
-              whileHover={{ scale: 1.05, borderColor: "hsl(160 55% 38%)" }}
-              whileTap={{ scale: 0.97 }}
-              className="flex items-center gap-2.5 px-8 py-4 border-2 border-cream/30 text-cream font-display font-semibold text-lg rounded-full backdrop-blur-sm hover:bg-cream/10 transition-all duration-300"
+            <MovingBorderButton
+              borderRadius="2rem"
+              duration={4000}
+              containerClassName="h-14"
+              borderClassName="bg-[radial-gradient(hsl(var(--cream)/0.6)_40%,transparent_60%)]"
+              className="px-8 py-4 bg-warm-brown/60 text-cream font-display font-semibold text-lg gap-2.5 border-cream/20"
             >
               <CalendarDays className="w-5 h-5" />
               Book a Table
-            </motion.button>
+            </MovingBorderButton>
           </Link>
         </motion.div>
 
