@@ -13,6 +13,40 @@ The project includes:
 - Real-time order tracking and kitchen display screens
 - An admin interface for orders, menu items, chefs, and analytics
 
+## Screenshots
+### Hero / Front Page
+![Hero / Front Page](public/screenshots/hero-frontpage.png)
+
+### The Menu
+![The Menu](public/screenshots/the-menu.png)
+
+### Guided Ordering
+![Guided Ordering](public/screenshots/food-order.png)
+
+### Food Order Card
+![Food Order Card](public/screenshots/food-order-card.png)
+
+### Reservation
+![Reservation](public/screenshots/reservation.png)
+
+### Today's Special
+![Today's Special](public/screenshots/todays-special.png)
+
+### Guest Reviews
+![Guest Reviews](public/screenshots/guest-reviews.png)
+
+### Our Chefs
+![Our Chefs](public/screenshots/our-chefs.png)
+
+### Admin Order
+![Admin Order](public/screenshots/admin-order.png)
+
+### Admin Menu
+![Admin Menu](public/screenshots/admin-menu.png)
+
+### Admin Chefs Profile
+![Admin Chefs Profile](public/screenshots/admin-chefs-profile.png)
+
 ## Features
 - Home page with brand storytelling, chef section, specials, and testimonials
 - Interactive menu with filters, search, category navigation, and item details
