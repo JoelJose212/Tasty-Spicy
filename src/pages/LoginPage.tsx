@@ -6,16 +6,28 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Eye, EyeOff, LogIn, UserPlus } from "lucide-react";
+import {
+  isLocalAdminEnabled,
+  LOCAL_ADMIN_EMAIL,
+  LOCAL_ADMIN_PASSWORD,
+  matchesLocalAdminCredentials,
+  saveLocalAdminSession,
+} from "@/lib/localAdminAuth";
 
 const LoginPage = () => {
   const [isSignUp, setIsSignUp] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(LOCAL_ADMIN_EMAIL);
+  const [password, setPassword] = useState(LOCAL_ADMIN_PASSWORD);
   const [fullName, setFullName] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  const signInWithLocalAdminFallback = () => {
+    saveLocalAdminSession();
+    window.location.href = "/admin";
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,13 +49,36 @@ const LoginPage = () => {
           toast({ title: "Check your email", description: "We've sent you a confirmation link." });
         }
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) {
-          toast({ title: "Login failed", description: error.message, variant: "destructive" });
-        } else {
-          // Small delay to let auth state propagate
-          await new Promise(resolve => setTimeout(resolve, 500));
-          navigate("/admin");
+        try {
+          const { error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) {
+            const shouldUseLocalAdmin =
+              isLocalAdminEnabled() &&
+              matchesLocalAdminCredentials(email, password) &&
+              /failed to fetch/i.test(error.message);
+
+            if (shouldUseLocalAdmin) {
+              signInWithLocalAdminFallback();
+            } else {
+              toast({ title: "Login failed", description: error.message, variant: "destructive" });
+            }
+          } else {
+            // Small delay to let auth state propagate
+            await new Promise(resolve => setTimeout(resolve, 500));
+            navigate("/admin");
+          }
+        } catch (error) {
+          const message = error instanceof Error ? error.message : "Unable to sign in";
+          const shouldUseLocalAdmin =
+            isLocalAdminEnabled() &&
+            matchesLocalAdminCredentials(email, password) &&
+            /failed to fetch/i.test(message);
+
+          if (shouldUseLocalAdmin) {
+            signInWithLocalAdminFallback();
+          } else {
+            toast({ title: "Login failed", description: message, variant: "destructive" });
+          }
         }
       }
     } finally {
@@ -122,6 +157,12 @@ const LoginPage = () => {
               )}
             </Button>
           </form>
+
+          {!isSignUp && isLocalAdminEnabled() && (
+            <p className="mt-4 text-center text-xs font-body text-muted-foreground">
+              Local admin login: <span className="font-semibold text-foreground">{LOCAL_ADMIN_EMAIL}</span> / <span className="font-semibold text-foreground">{LOCAL_ADMIN_PASSWORD}</span>
+            </p>
+          )}
 
           <div className="mt-6 text-center">
             <button

@@ -12,26 +12,7 @@ import { useCart } from "@/contexts/CartContext";
 import { useCustomToast } from "@/components/CustomToaster";
 import { supabase } from "@/integrations/supabase/client";
 import { getFoodImage } from "@/lib/foodImages";
-
-type MenuItem = {
-  id: string;
-  name: string;
-  description: string | null;
-  price: number;
-  image_url: string | null;
-  is_veg: boolean;
-  is_spicy: boolean;
-  is_bestseller: boolean;
-  is_available: boolean;
-  category_id: string;
-};
-
-type MenuCategory = {
-  id: string;
-  name: string;
-  subtitle: string | null;
-  items: MenuItem[];
-};
+import { fallbackMenuData, type MenuCategory, type MenuItem } from "@/data/fallbackMenu";
 
 const CategorySection = ({ category, index, allMenuItems }: { category: MenuCategory; index: number; allMenuItems: MenuItem[] }) => {
   const ref = useRef(null);
@@ -162,24 +143,68 @@ const MenuPage = () => {
   const [menuData, setMenuData] = useState<MenuCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [orderingMode, setOrderingMode] = useState<"choose" | "guided" | "browse">("choose");
+  const [isUsingFallbackMenu, setIsUsingFallbackMenu] = useState(false);
+  const [menuNotice, setMenuNotice] = useState<string | null>(null);
 
   useEffect(() => {
-    const fetchMenu = async () => {
-      const [{ data: cats }, { data: items }] = await Promise.all([
-        supabase.from("menu_categories").select("*").order("sort_order"),
-        supabase.from("menu_items").select("*").order("sort_order"),
-      ]);
-      if (cats && items) {
-        const categories: MenuCategory[] = (cats as unknown as { id: string; name: string; subtitle: string | null }[]).map((cat) => ({
-          ...cat,
-          items: (items as unknown as MenuItem[]).filter((item) => item.category_id === cat.id),
-        }));
-        setMenuData(categories);
-        if (categories.length > 0) setActiveCategory(categories[0].id);
-      }
-      setLoading(false);
+    let isMounted = true;
+
+    const useFallbackMenu = (notice: string) => {
+      if (!isMounted) return;
+      setMenuData(fallbackMenuData);
+      setActiveCategory(fallbackMenuData[0]?.id || "");
+      setIsUsingFallbackMenu(true);
+      setMenuNotice(notice);
     };
+
+    const fetchMenu = async () => {
+      try {
+        const [categoriesResponse, itemsResponse] = await Promise.all([
+          supabase.from("menu_categories").select("*").order("sort_order"),
+          supabase.from("menu_items").select("*").order("sort_order"),
+        ]);
+
+        const fetchError = categoriesResponse.error || itemsResponse.error;
+        const cats = categoriesResponse.data || [];
+        const items = itemsResponse.data || [];
+
+        if (fetchError) {
+          useFallbackMenu("Showing our house menu while the live menu finishes loading.");
+          return;
+        }
+
+        if (cats.length === 0 || items.length === 0) {
+          useFallbackMenu("Showing our house menu until live menu items are added in Supabase.");
+          return;
+        }
+
+        const categories: MenuCategory[] = cats.map((cat) => ({
+          id: cat.id,
+          name: cat.name,
+          subtitle: cat.subtitle,
+          items: items.filter((item) => item.category_id === cat.id),
+        }));
+
+        if (!isMounted) return;
+
+        setMenuData(categories);
+        setActiveCategory(categories[0]?.id || "");
+        setIsUsingFallbackMenu(false);
+        setMenuNotice(null);
+      } catch {
+        useFallbackMenu("Showing our house menu while the live menu connection is unavailable.");
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
     fetchMenu();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const filteredMenuData = menuData
@@ -221,6 +246,16 @@ const MenuPage = () => {
           </motion.p>
         </div>
       </section>
+
+      {isUsingFallbackMenu && menuNotice && (
+        <section className="border-b border-saffron/20 bg-saffron/8">
+          <div className="max-w-6xl mx-auto px-4 py-4">
+            <p className="font-body text-sm text-foreground/80">
+              <span className="font-semibold text-saffron">Menu preview:</span> {menuNotice}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Mode Selection Overlay */}
       <AnimatePresence>

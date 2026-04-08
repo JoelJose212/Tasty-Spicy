@@ -67,9 +67,9 @@ const FooterSection = () => {
             <h4 className="font-display text-lg font-semibold text-cream mb-4">Contact Us</h4>
             <div className="space-y-3 text-cream/60 font-body text-sm">
               {[
-                { icon: MapPin, text: "123 Curry Lane, Andheri West, Mumbai" },
-                { icon: Phone, text: "+91 98765 43210" },
-                { icon: Mail, text: "hello@spicegarden.in" },
+                { icon: MapPin, text: "Office No. -05, 5th Floor, Surya TI Mall, Bhilai, Chhattisgarh, 490020" },
+                { icon: Phone, text: "+91 9406167991" },
+                { icon: Mail, text: "joeljose@bitdurg.ac.in" },
               ].map((item) => (
                 <div key={item.text} className="flex items-start gap-3">
                   <item.icon className="w-4 h-4 text-saffron flex-shrink-0 mt-0.5" />
