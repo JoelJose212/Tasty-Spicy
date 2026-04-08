@@ -72,7 +72,7 @@ const CartDrawer = () => {
                     Order #{orderId.slice(0, 8).toUpperCase()}
                   </p>
                   <p className="text-muted-foreground font-body text-sm mb-8">
-                    You'll receive a confirmation email shortly. Thank you for ordering from Spice Garden!
+                    You'll receive a confirmation email shortly. Thank you for ordering from Tasty Spicy!
                   </p>
                   <button
                     onClick={() => { handleClose(); navigate(`/track?id=${orderId}`); }}

@@ -35,7 +35,7 @@ const testimonials = [
     date: "1 month ago",
     dishOrdered: "Lamb Rogan Josh",
     quote:
-      "I've eaten at Indian restaurants across the world, and Spice Garden stands among the very best. The lamb rogan josh had depth of flavour I haven't tasted anywhere else. Truly a gem.",
+      "I've eaten at Indian restaurants across the world, and Tasty Spicy stands among the very best. The lamb rogan josh had depth of flavour I haven't tasted anywhere else. Truly a gem.",
     foodSrc: lambRoganJosh,
     avatar: customer2,
   },
@@ -79,7 +79,7 @@ const testimonials = [
     date: "3 months ago",
     dishOrdered: "Mutton Seekh Kebab",
     quote:
-      "As someone from a city known for its food, I had high expectations — and Spice Garden exceeded them. The mutton seekh kebab was juicy and perfectly spiced. Highly recommended.",
+      "As someone from a city known for its food, I had high expectations — and Tasty Spicy exceeded them. The mutton seekh kebab was juicy and perfectly spiced. Highly recommended.",
     foodSrc: muttonSeekhKebab,
     avatar: customer6,
   },
@@ -282,7 +282,7 @@ const TestimonialsSection = () => {
           </h2>
           <p className="text-cream/70 font-body max-w-xl mx-auto text-lg">
             Don't just take our word for it — hear from those who've
-            experienced the magic of Spice Garden.
+            experienced the magic of Tasty Spicy.
           </p>
         </motion.div>
 

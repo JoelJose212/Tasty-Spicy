@@ -1,6 +1,6 @@
 import type { User } from "@supabase/supabase-js";
 
-const LOCAL_ADMIN_SESSION_KEY = "spice-garden-local-admin-session";
+const LOCAL_ADMIN_SESSION_KEY = "tasty-spicy-local-admin-session";
 
 export const LOCAL_ADMIN_EMAIL = "your_email@example.com";
 export const LOCAL_ADMIN_PASSWORD = "Admin@123";

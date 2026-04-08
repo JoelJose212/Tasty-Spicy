@@ -107,7 +107,7 @@ const FooterSection = () => {
 
         <div className="border-t border-cream/10 pt-8 text-center">
           <p className="text-cream/40 font-body text-sm flex items-center justify-center gap-1.5">
-            © 2026 Spice Garden. Made with <Heart className="w-3.5 h-3.5 text-spice-red fill-spice-red" /> and a dash of turmeric.
+            © 2026 Tasty Spicy. Made with <Heart className="w-3.5 h-3.5 text-spice-red fill-spice-red" /> and a dash of turmeric.
           </p>
         </div>
       </div>

@@ -35,7 +35,7 @@ const values = [
 ];
 
 const milestones = [
-  { year: "1999", event: "Spice Garden opens its doors with just 8 tables and a dream" },
+  { year: "1999", event: "Tasty Spicy opens its doors with just 8 tables and a dream" },
   { year: "2005", event: "Expanded to a full 120-seat fine dining experience" },
   { year: "2012", event: "Featured in India's Top 50 Restaurants by Food & Travel Magazine" },
   { year: "2018", event: "Launched our signature Dum Biryani festival, now an annual tradition" },
@@ -68,7 +68,7 @@ const AboutSection = () => {
             A Legacy of <span className="text-gradient-gold italic">Flavour</span>
           </h2>
           <p className="text-muted-foreground font-body max-w-2xl mx-auto leading-relaxed text-lg">
-            Nestled in the heart of the city, Spice Garden has been a haven for those seeking
+            Nestled in the heart of the city, Tasty Spicy has been a haven for those seeking
             the authentic taste of India. Our recipes, passed down through generations, celebrate
             the rich culinary heritage of every corner of the subcontinent.
           </p>

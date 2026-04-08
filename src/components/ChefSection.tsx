@@ -57,7 +57,7 @@ const ChefSection = () => {
             Meet Our <span className="text-gradient-gold italic">Chefs</span>
           </h2>
           <p className="text-muted-foreground font-body max-w-xl mx-auto text-lg">
-            The passionate artisans behind every unforgettable meal at Spice Garden.
+            The passionate artisans behind every unforgettable meal at Tasty Spicy.
           </p>
         </motion.div>
 

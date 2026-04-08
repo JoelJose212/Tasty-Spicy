@@ -1,10 +1,10 @@
-# Spice Garden
+# Tasty Spicy
 
 ## Project Title
-Spice Garden
+Tasty Spicy
 
 ## Description / Overview
-Spice Garden is a restaurant web application built with React, TypeScript, Vite, Tailwind CSS, and Supabase. It combines a customer-facing dining experience with menu browsing, guided ordering, reservations, live order tracking, and an admin dashboard for restaurant operations.
+Tasty Spicy is a restaurant web application built with React, TypeScript, Vite, Tailwind CSS, and Supabase. It combines a customer-facing dining experience with menu browsing, guided ordering, reservations, live order tracking, and an admin dashboard for restaurant operations.
 
 The project includes:
 - A polished public website for customers
@@ -138,7 +138,7 @@ flowchart TD
 ### Clone and install
 ```bash
 git clone <your-repository-url>
-cd spice-garden
+cd tasty-spicy
 npm install
 ```
 
@@ -252,7 +252,7 @@ Creates a new order in the `orders` table.
 
 ## Folder Structure
 ```text
-spice-garden/
+tasty-spicy/
 |-- public/
 |-- src/
 |   |-- assets/
@@ -383,7 +383,7 @@ No license has been specified in this repository yet.
 If this project will be shared publicly, add a license such as MIT, Apache-2.0, or a proprietary internal-use license depending on your goals.
 
 ## Author / Team
-Spice Garden project team
+Tasty Spicy project team
 
 If you want, replace this section with:
 - Your name
